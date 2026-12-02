@@ -68,18 +68,20 @@ function frentes() {
     { rota: '#/musica', titulo: 'Música', texto: 'A Bíblia cantada: a série dos Salmos, Hebreus e o Tratado de Romanos, com player em cada álbum.',
       topo: `<div class="frente__mosaico" aria-hidden="true">${capas.map((a) => `<img src="${escapar(a.capa)}-480.webp" alt="" width="240" height="240" loading="lazy" draggable="false">`).join('')}</div>` },
     { rota: '#/ia-sem-labia', titulo: 'Tecnologia', texto: 'IA sem lábia: ferramentas explicadas sem exagero, com preço e fonte. E os meus projetos no GitHub.',
-      topo: faixaFrente('tecnologia') },
+      topo: faixaFrente('tecnologia'),
+      extra: { rota: '#/sentinela', rotulo: 'Sentinela: baixe grátis' } },
     { rota: '#/palavra', titulo: 'Palavra', texto: 'Pregações e reflexões, ponto a ponto, com explicação das passagens difíceis.',
       topo: faixaFrente('palavra'), classe: 'frente--palavra' },
   ].map((f) => `
     <li class="col-md-6 col-lg-4" data-animar>
-      <a class="cartao cartao--link frente${f.classe ? ' ' + f.classe : ''}" href="${f.rota}">
+      <div class="cartao cartao--clicavel frente${f.classe ? ' ' + f.classe : ''}">
         ${f.topo}
-        <strong class="frente__titulo">${escapar(f.titulo)}</strong>
+        <strong class="frente__titulo"><a class="cartao__link" href="${escapar(f.rota)}">${escapar(f.titulo)}</a></strong>
         <span class="texto-suave">${escapar(f.texto)}</span>
         ${ultimos[f.rota] ? `<span class="frente__ultimo">Último: <strong>${escapar(ultimos[f.rota])}</strong></span>` : ''}
-        <span class="nota-criacao__mais">Entrar <span aria-hidden="true">→</span></span>
-      </a>
+        <span class="nota-criacao__mais" aria-hidden="true">Entrar →</span>
+        ${f.extra ? `<a class="frente__extra" href="${escapar(f.extra.rota)}">${escapar(f.extra.rotulo)} <span aria-hidden="true">→</span></a>` : ''}
+      </div>
     </li>`).join('');
 }
 

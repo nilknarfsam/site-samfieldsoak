@@ -44,6 +44,7 @@ const rotas = {
     detalhe: { view: 'html/palavra-detalhe.html', iniciar: iniciarPalavraDetalhe },
   },
   sobre: { view: 'html/sobre.html', titulo: 'Sobre' },
+  sentinela: { view: 'html/sentinela.html', titulo: 'Sentinela' },
   busca: { view: 'html/busca.html', titulo: 'Buscar no site', iniciar: iniciarBusca },
 };
 

@@ -107,6 +107,7 @@
 
   /* Layout */
   --container: 72rem;
+  --container-pagina: 60rem;
   --container-texto: 44rem;
   --colunas: 12;
   --gutter: 1rem;
