@@ -95,7 +95,7 @@ const servidor = createServer(async (req, res) => {
 await new Promise((ok) => servidor.listen(PORTA, '127.0.0.1', ok));
 
 const rotas = [
-  'inicio', 'novidades', 'ia-sem-labia', 'musica', 'palavra', 'sobre', 'busca',
+  'inicio', 'novidades', 'ia-sem-labia', 'musica', 'palavra', 'sobre', 'sentinela', 'busca',
   'musica/discografia', 'novidades/nao-existe', 'rota-que-nao-existe',
   ...novidades.filter((n) => !n.rota).map((n) => `novidades/${n.slug}`),
   ...ferramentas.map((f) => `ia-sem-labia/${f.slug}`),

@@ -553,6 +553,15 @@ article[data-detalhe] h1 { font-size: var(--texto-h1-detalhe); }
 .frente__titulo { font-family: var(--fonte-titulo); text-transform: uppercase; font-size: var(--texto-lg); }
 .frente__ultimo { margin-top: auto; padding-top: var(--esp-2); border-top: var(--borda); font-size: var(--texto-xs); color: var(--cor-texto-suave); }
 .frente__ultimo strong { color: var(--cor-texto); font-weight: 600; }
+.frente__extra {
+  position: relative; z-index: 1;
+  display: inline-flex; align-items: center; gap: var(--esp-1);
+  min-height: var(--toque-minimo);
+  margin-top: var(--esp-1); padding-top: var(--esp-2); border-top: var(--borda);
+  font-family: var(--fonte-mono); font-size: var(--texto-xs); font-weight: 700;
+  color: var(--cor-secao); text-decoration: none;
+}
+@media (hover: hover) and (pointer: fine) { .frente__extra:hover { text-decoration: underline; } }
 
 /* Transparência: música criada com IA */
 .selo-ia { margin-top: var(--esp-4); padding: var(--esp-3); border: var(--borda); border-left: var(--borda-marca) solid var(--cor-destaque); border-radius: var(--raio-pequeno); background: var(--cor-superficie); font-size: var(--texto-sm); max-width: var(--container-texto); }
@@ -935,3 +944,17 @@ html.com-tela-tocando { overflow: hidden; }
 .faixa-semana h3 { margin: var(--esp-1) 0; }
 .faixa-semana .primeira-acoes { margin-top: var(--esp-2); }
 @media (min-width: 768px) { .faixa-semana { grid-template-columns: var(--capa-faixa-semana-md) minmax(0, 1fr); } }
+
+/* Página do Sentinela (#/sentinela) */
+.sentinela { max-width: var(--container-pagina); }
+.sentinela__intro, .sentinela__lista { max-width: var(--container-texto); }
+.sentinela .aviso { max-width: var(--container-texto); margin-top: var(--esp-4); }
+.sentinela__baixar {
+  display: flex; flex-direction: column; align-items: flex-start; gap: var(--esp-3);
+  max-width: var(--container-texto); margin: var(--esp-5) 0;
+  padding: var(--esp-4); background: var(--cor-superficie);
+  border: var(--borda); border-color: var(--cor-destaque); border-radius: var(--raio);
+}
+.sentinela__links { display: flex; flex-wrap: wrap; gap: var(--esp-1) var(--esp-4); margin: 0; font-size: var(--texto-sm); }
+.sentinela__links a { display: inline-flex; align-items: center; min-height: var(--toque-minimo); }
+.sentinela__baixar .nota { margin-top: 0; }

@@ -27,6 +27,7 @@ Abra `http://127.0.0.1:8080/`. Módulos e views precisam de HTTP; abrir `index.h
 | `#/palavra` | Estudos bíblicos e pregações |
 | `#/busca` | Pesquisa local por títulos, resumos, temas e referências |
 | `#/sobre` | Apresentação, processo criativo e compromissos |
+| `#/sentinela` | Página e download do Sentinela, painel gratuito e de código aberto para o Windows Defender |
 | `#/<secao>/<slug>` | Página de um artigo, estudo ou álbum |
 | `/p/<secao>/<slug>/` | Link permanente para compartilhar esse conteúdo |
 
