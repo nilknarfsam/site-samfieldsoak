@@ -120,5 +120,7 @@
   --curva-hover: ease;
   --cascata: 50ms;          /* intervalo entre cartões na entrada */
   --deslocamento-entrada: 8px;
+  --deslocamento-revelar: 24px;   /* T-34: blocos que aparecem ao rolar */
+  --duracao-revelar: 480ms;
   --escala-toque: 0.97;
 }

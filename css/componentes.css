@@ -304,6 +304,11 @@ article[data-detalhe] h1 { font-size: var(--texto-h1-detalhe); }
 @keyframes encher { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 .mov-tela .progresso__barra span { animation: encher var(--duracao-media) var(--curva-saida) both; }
 
+/* Revelar ao rolar: blocos abaixo da dobra sobem de leve ao entrar na tela */
+.revelar { opacity: 0; transform: translateY(var(--deslocamento-revelar)); }
+.revelar.revelar--visivel { opacity: 1; transform: none; transition: opacity var(--duracao-revelar) var(--curva-saida), transform var(--duracao-revelar) var(--curva-saida); }
+@media print { .revelar { opacity: 1; transform: none; } }
+
 /* Transição entre páginas (View Transitions, docs/11 V-12): o conteúdo sai e entra com fade e um
    deslocamento curto; o cabeçalho tem nome próprio e fica parado. O fade do .mov-tela sai de cena
    para não somar dois fades. */
@@ -320,6 +325,7 @@ article[data-detalhe] h1 { font-size: var(--texto-h1-detalhe); }
   /* Menos movimento: mantém só a troca de opacidade, sem deslocar nada */
   .mov-cartao { animation-name: entrar-tela; animation-delay: 0ms; }
   .mov-tela .progresso__barra span { animation: none; }
+  .revelar { transform: none; }
   .botao:active, .botao-bio:active, .chip span:active, .cartao--link:active, .cartao--clicavel:active, .player__fachada:active { transform: none; }
   .botao-bio:hover .botao-bio__seta { transform: none; }
 }

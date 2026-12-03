@@ -420,6 +420,7 @@ As duas observações da revisão #39 não eram bloqueantes. A busca foi aprovad
 - **Arquivos:** `js/modules/movimento.js`, `js/modules/roteador.js`, `css/componentes.css`, docs.
 - **Lógica:** um `IntersectionObserver` por tela. Só os blocos que começam **abaixo da dobra** ganham a classe de entrada; o que já está visível não pisca. Cada bloco revela uma vez. Sem suporte, com "reduzir movimento" ou em navegador automatizado (capturas do CI), nada fica escondido.
 - **Pronto quando:** home, Música, Sobre, Sentinela e artigos sobem de leve ao rolar; nenhum conteúdo fica invisível sem JS, ao imprimir ou ao pular por âncora; testes ✅ em 390/1280 px.
+- **Situação:** feita em 03/12/2026 (branch `feat/t34-revelar-ao-rolar`). Código pelo Gemini (Antigravity); tokens `--deslocamento-revelar` e `--duracao-revelar` movidos para `variaveis.css` e revisão pelo Claude. Achado para a T-35: trocar de página muito rápido deixa um `AbortError` da View Transition no console (já existia antes).
 
 #### T-35 · Capa que "voa" do cartão para a página do álbum
 - **Arquivos:** `js/modules/roteador.js`, templates dos cartões de álbum, `css/componentes.css`.

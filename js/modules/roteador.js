@@ -1,6 +1,6 @@
 import { marcarMenuAtivo, fecharMenu } from './menu.js';
 import { telaErro } from './templates.js';
-import { animarTela } from './movimento.js';
+import { animarTela, revelarAoRolar } from './movimento.js';
 import { contarVisita } from './contador.js';
 import { encerrarPlayerAtivo } from './player.js';
 
@@ -60,6 +60,7 @@ async function renderizar() {
   document.title = NOME_SITE + ' | ' + titulo;
   contarVisita();
   animarTela(app);
+  revelarAoRolar(app);
   const secaoAncora = ancora && document.getElementById(ancora);
   const alvo = secaoAncora || app.querySelector('h1');
   if (alvo) { alvo.setAttribute('tabindex', '-1'); alvo.focus({ preventScroll: true }); } // foco gerenciado para leitor de tela
