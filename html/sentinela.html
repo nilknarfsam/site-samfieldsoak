@@ -1,26 +1,39 @@
-<section class="sentinela">
-  <header class="mb-5">
-    <p class="sobretitulo">Programa gratuito · Windows</p>
-    <h1 class="titulo-faixa"><span class="titulo-faixa__marca">Sentinela</span></h1>
-    <p class="lead">Um painel simples para cuidar do seu PC com o Windows Defender. Grátis e de código aberto.</p>
+<div class="sentinela">
+  <header class="sentinela__topo">
+    <div>
+      <h1 class="titulo-faixa"><span class="titulo-faixa__marca">Sentinela</span></h1>
+      <p class="lead">Um painel simples para cuidar do seu PC com o Windows Defender. Grátis e de código aberto.</p>
+      <a class="botao" href="https://github.com/nilknarfsam/sentinela/releases/latest/download/Sentinela.Instalador.msi">Baixar para Windows</a>
+      <p class="nota">Windows 10 e 11 · 64 bits · Instalador com menos de 100 MB · GPL-3.0</p>
+      <p class="sentinela__links">
+        <a href="https://github.com/nilknarfsam/sentinela/releases" target="_blank" rel="noopener">Versões e notas<span class="visualmente-oculto"> (abre em nova aba)</span></a>
+        <a href="https://github.com/nilknarfsam/sentinela" target="_blank" rel="noopener">Código-fonte no GitHub<span class="visualmente-oculto"> (abre em nova aba)</span></a>
+      </p>
+    </div>
+    <figure class="novidade-figura sentinela__captura">
+      <img src="imagens/sentinela/inicio.webp" alt="Tela inicial do Sentinela: Seu PC está protegido, com o estado da proteção do Windows Defender" width="1084" height="681">
+    </figure>
   </header>
 
-  <div class="sentinela__intro">
+  <section class="bloco bloco--verdade bloco--texto" aria-labelledby="titulo-faz">
+    <h2 id="titulo-faz">O que ele faz</h2>
     <p>O Sentinela usa o Windows Defender, que já vem no Windows, como motor. Ele mostra num lugar só se o PC está protegido e pede varreduras, atualização de assinaturas e o tratamento de ameaças ao próprio Defender. Também ajuda no desempenho e na limpeza do computador, sempre pedindo confirmação antes de apagar algo.</p>
-  </div>
-
-  <div class="sentinela__baixar">
-    <a class="botao" href="https://github.com/nilknarfsam/sentinela/releases/latest/download/Sentinela.Instalador.msi">Baixar grátis (Windows, 64 bits)</a>
-    <p class="sentinela__links">
-      <a href="https://github.com/nilknarfsam/sentinela/releases" target="_blank" rel="noopener">Notas da versão e versões anteriores<span class="visualmente-oculto"> (abre em nova aba)</span></a>
-      <a href="https://github.com/nilknarfsam/sentinela" target="_blank" rel="noopener">Código-fonte no GitHub<span class="visualmente-oculto"> (abre em nova aba)</span></a>
-    </p>
-    <p class="nota mb-0">Instalador com menos de 100 MB. Licença GPL-3.0.</p>
-  </div>
-
-  <figure class="novidade-figura">
-    <img src="imagens/sentinela/inicio.webp" alt="Tela inicial do Sentinela: Seu PC está protegido, com o estado da proteção do Windows Defender" width="1084" height="681">
-  </figure>
+    <div class="sentinela__recursos">
+      <ul class="lista-marcada sentinela__lista">
+        <li>Mostra o estado da proteção do Windows Defender num painel só.</li>
+        <li>Varredura rápida, completa, de pasta ou arquivo e offline.</li>
+        <li>Ameaças e quarentena.</li>
+        <li>Histórico das ações feitas pelo Sentinela.</li>
+        <li>Desempenho: o que deixa o PC lento, saúde dos discos e programas que abrem com o Windows.</li>
+        <li>Limpeza de pastas descartáveis, sempre com confirmação antes de apagar.</li>
+        <li>Atalho "Verificar com o Sentinela" no menu do clique direito.</li>
+        <li>Atualização: avisa quando sai versão nova e instala só depois do seu clique.</li>
+      </ul>
+      <figure class="novidade-figura sentinela__captura">
+        <img src="imagens/sentinela/varredura.webp" alt="Tela de varredura do Sentinela com Varredura rápida, completa, de pasta e offline" width="1084" height="681" loading="lazy">
+      </figure>
+    </div>
+  </section>
 
   <section class="bloco bloco--texto" aria-labelledby="titulo-por-que">
     <h2 id="titulo-por-que">Por que instalar</h2>
@@ -38,40 +51,25 @@
     </div>
   </section>
 
-  <section class="bloco bloco--verdade" aria-labelledby="titulo-faz">
-    <h2 id="titulo-faz">O que ele faz</h2>
-    <ul class="lista-marcada sentinela__lista">
-      <li>Mostra o estado da proteção do Windows Defender num painel só.</li>
-      <li>Varredura rápida, completa, de pasta ou arquivo e offline.</li>
-      <li>Ameaças e quarentena.</li>
-      <li>Histórico das ações feitas pelo Sentinela.</li>
-      <li>Desempenho: o que deixa o PC lento, saúde dos discos e programas que abrem com o Windows.</li>
-      <li>Limpeza de pastas descartáveis, sempre com confirmação antes de apagar.</li>
-      <li>Atalho "Verificar com o Sentinela" no menu do clique direito.</li>
-      <li>Atualização: avisa quando sai versão nova e instala só depois do seu clique.</li>
-    </ul>
-    <figure class="novidade-figura">
-      <img src="imagens/sentinela/varredura.webp" alt="Tela de varredura do Sentinela com Varredura rápida, completa, de pasta e offline" width="1084" height="681" loading="lazy">
-    </figure>
-  </section>
+  <div class="sentinela__detalhes">
+    <section class="bloco bloco--nao-conta" aria-labelledby="titulo-nao-faz">
+      <h2 id="titulo-nao-faz">O que ele não faz</h2>
+      <ul class="lista-marcada sentinela__lista">
+        <li>Não substitui nem desliga o seu antivírus: ele só lê o estado e pede ações ao próprio Windows Defender.</li>
+        <li>Não tem "limpador de registro", "turbo de memória" nem atualizador de drivers.</li>
+        <li>Não mostra anúncios.</li>
+      </ul>
+    </section>
 
-  <section class="bloco bloco--nao-conta" aria-labelledby="titulo-nao-faz">
-    <h2 id="titulo-nao-faz">O que ele não faz</h2>
-    <ul class="lista-marcada sentinela__lista">
-      <li>Não substitui nem desliga o seu antivírus: ele só lê o estado e pede ações ao próprio Windows Defender.</li>
-      <li>Não tem "limpador de registro", "turbo de memória" nem atualizador de drivers.</li>
-      <li>Não mostra anúncios.</li>
-    </ul>
-  </section>
-
-  <section class="bloco bloco--texto" aria-labelledby="titulo-privacidade">
-    <h2 id="titulo-privacidade">Privacidade</h2>
-    <ul class="lista-marcada sentinela__lista">
-      <li>Não coleta nem envia dados seus.</li>
-      <li>As configurações e o histórico ficam guardados só no seu PC, em <code>%LOCALAPPDATA%\Sentinela</code>.</li>
-      <li>A única conexão é a consulta de versão nova no GitHub do projeto, uma vez por dia. Dá para desligar nos Ajustes.</li>
-    </ul>
-  </section>
+    <section class="bloco bloco--texto" aria-labelledby="titulo-privacidade">
+      <h2 id="titulo-privacidade">Privacidade</h2>
+      <ul class="lista-marcada sentinela__lista">
+        <li>Não coleta nem envia dados seus.</li>
+        <li>As configurações e o histórico ficam guardados só no seu PC, em <code>%LOCALAPPDATA%\Sentinela</code>.</li>
+        <li>A única conexão é a consulta de versão nova no GitHub do projeto, uma vez por dia. Dá para desligar nos Ajustes.</li>
+      </ul>
+    </section>
+  </div>
 
   <section class="bloco bloco--texto" aria-labelledby="titulo-instalar">
     <h2 id="titulo-instalar">Como instalar</h2>
@@ -95,4 +93,4 @@
     <h2 id="titulo-conferir">Para quem quiser conferir o arquivo</h2>
     <p>O arquivo <code>SHA256SUMS</code> vem junto no <a href="https://github.com/nilknarfsam/sentinela/releases" target="_blank" rel="noopener">release no GitHub<span class="visualmente-oculto"> (abre em nova aba)</span></a>, caso você queira conferir a integridade do instalador antes de abrir.</p>
   </section>
-</section>
+</div>

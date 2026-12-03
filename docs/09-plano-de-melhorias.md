@@ -80,6 +80,7 @@ Não faça merge. Me mostre o que mudou e as rotas para eu conferir.
 | 30 | Página Ouvir e tela "Tocando agora" | — | grande | feito 2026-11-21; merge do PR [#48](https://github.com/nilknarfsam/site-samfieldsoak/pull/48) pelo Franklin |
 | 31 | Letra sincronizada na tela "Tocando agora" (piloto Trono de Fogo) | — | médio | em PR (22/11/2026) |
 | 32 | Pacote de manutenção (aviso de escopo, rotaNovidade na busca, anúncio da busca, filtros vazios) | — | pequeno/médio | pendente: próxima, escolhida pelo Franklin em 22/11/2026 |
+| 33 | Layout da página Sentinela | — | pequeno | em PR [#51](https://github.com/nilknarfsam/site-samfieldsoak/pull/51) |
 
 As tarefas iniciais e fases visuais foram incorporadas nas rodadas anteriores. A tabela acima representa a situação atual; os itens e auditorias abaixo preservam a especificação e o histórico. Uma tarefa por PR, com escopo aprovado antes de alterar Produto.
 
@@ -397,3 +398,9 @@ Estas observações estão registradas, sem implementação nesta T-20:
 - Conferir capturas quando o primeiro artigo com outro status fizer reaparecer o filtro.
 
 As duas observações da revisão #39 não eram bloqueantes. A busca foi aprovada e publicada; não reabrir a tarefa como falha funcional.
+
+### T-33 · Layout da página Sentinela
+
+- **Arquivos** — `html/sentinela.html` e `css/componentes.css`.
+- **Plano aprovado em 02/12/2026** — trazer o download e a captura principal para o topo. Mostrar os dois lado a lado no desktop e empilhados no celular. Aproximar a captura da lista de funções e alinhar as seções de privacidade e limites.
+- **Pronto quando** — `#/sentinela` mantém o download oficial e as duas capturas, com um único título principal, navegação por teclado e sem rolagem horizontal em 390 px e 1280 px.

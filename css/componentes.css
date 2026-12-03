@@ -946,15 +946,64 @@ html.com-tela-tocando { overflow: hidden; }
 @media (min-width: 768px) { .faixa-semana { grid-template-columns: var(--capa-faixa-semana-md) minmax(0, 1fr); } }
 
 /* Página do Sentinela (#/sentinela) */
-.sentinela { max-width: var(--container-pagina); }
-.sentinela__intro, .sentinela__lista { max-width: var(--container-texto); }
-.sentinela .aviso { max-width: var(--container-texto); margin-top: var(--esp-4); }
-.sentinela__baixar {
-  display: flex; flex-direction: column; align-items: flex-start; gap: var(--esp-3);
-  max-width: var(--container-texto); margin: var(--esp-5) 0;
-  padding: var(--esp-4); background: var(--cor-superficie);
-  border: var(--borda); border-color: var(--cor-destaque); border-radius: var(--raio);
+.sentinela {
+  max-width: var(--container-pagina);
+  margin-inline: auto;
 }
-.sentinela__links { display: flex; flex-wrap: wrap; gap: var(--esp-1) var(--esp-4); margin: 0; font-size: var(--texto-sm); }
-.sentinela__links a { display: inline-flex; align-items: center; min-height: var(--toque-minimo); }
-.sentinela__baixar .nota { margin-top: 0; }
+.sentinela__topo {
+  display: grid;
+  gap: var(--esp-4);
+  margin-bottom: var(--esp-6);
+}
+.sentinela__topo .botao {
+  width: 100%;
+  text-align: center;
+}
+.sentinela__topo .nota {
+  margin: var(--esp-2) 0 0;
+}
+.sentinela__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--esp-3);
+  margin: 0;
+  font-size: var(--texto-sm);
+}
+.sentinela__links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--toque-minimo);
+}
+.sentinela__recursos {
+  display: grid;
+  gap: var(--esp-4);
+}
+.sentinela__lista { max-width: var(--container-texto); }
+.sentinela__recursos .sentinela__lista { margin-bottom: 0; }
+.sentinela .aviso { max-width: var(--container-texto); margin-top: var(--esp-4); }
+.sentinela__captura { margin: 0; }
+.sentinela__captura img {
+  display: block;
+  box-shadow: var(--sombra);
+}
+
+@media (min-width: 576px) {
+  .sentinela__topo .botao { width: auto; }
+}
+@media (min-width: 768px) {
+  .sentinela__topo,
+  .sentinela__recursos,
+  .sentinela__detalhes {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--esp-5);
+  }
+  .sentinela__topo { align-items: center; }
+  .sentinela__recursos { align-items: start; }
+}
+@media (min-width: 992px) {
+  .sentinela__topo {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    gap: var(--esp-6);
+  }
+}
