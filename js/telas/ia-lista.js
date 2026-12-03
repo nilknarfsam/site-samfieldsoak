@@ -32,6 +32,7 @@ function aplicarFiltro(app) {
   renderizarLista(app.querySelector('[data-lista]'), lista, cartaoFerramenta);
   app.querySelector('[data-contagem]').textContent =
     lista.length === 1 ? '1 página' : `${lista.length} páginas`;
+  app.querySelector('[data-vazio]').hidden = lista.length > 0;
   animarCartoes(app.querySelector('[data-lista]'));
 }
 

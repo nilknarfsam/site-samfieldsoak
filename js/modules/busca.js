@@ -1,4 +1,5 @@
 import { rotuloCategoria } from './templates.js';
+import { rotaNovidade } from '../dados/novidades.js';
 
 // Índice em memória, feito só com os metadados públicos; não lê letras nem o corpo dos artigos.
 export const normalizarBusca = (texto) => String(texto ?? '').normalize('NFD')
@@ -25,7 +26,7 @@ export function criarIndiceBusca({ novidades = [], ferramentas = [], reflexoes =
     [a.subtitulo, a.serie, a.estilo, ...(a.faixasLista || []).flatMap((f) => [f.titulo, f.texto])]));
   const secoes = { novidades: 'Novidades', 'ia-sem-labia': 'IA sem lábia', palavra: 'Palavra', musica: 'Música' };
   novidades.forEach((n) => adicionar(n, secoes[n.rota?.split('/')[1]] || 'Novidades',
-    n.rota || `#/novidades/${n.slug}`, [n.tema]));
+    rotaNovidade(n), [n.tema]));
   return [...paginas.values()];
 }
 
