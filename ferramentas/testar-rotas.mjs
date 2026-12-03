@@ -349,22 +349,28 @@ async function conferirApresentacaoIa(pagina) {
       const teste = amostra.querySelector('input[name="status"][value="testado"]');
       teste.click();
       const soTestado = amostra.querySelectorAll('[data-lista] .cartao__link').length;
+      // T-32: a mensagem de lista vazia aparece só quando os filtros não deixam nenhum card.
+      const vazioCombina = () => amostra.querySelector('[data-vazio]').hidden
+        === amostra.querySelectorAll('[data-lista] .cartao__link').length > 0;
+      const vazioCerto = [vazioCombina()];
       const categoria = amostra.querySelector('input[name="categoria"][value="instagram"]');
       categoria.click();
+      vazioCerto.push(vazioCombina());
       modulo.iniciarIaLista(amostra);
       const salvo = amostra.querySelector('[data-filtros]').elements.status.value;
       const salvoCategoria = amostra.querySelector('[data-filtros]').elements.categoria.value;
       amostra.querySelector('input[name="status"][value="todas"]').click();
       const todosDaCategoria = amostra.querySelectorAll('[data-lista] .cartao__link').length;
+      vazioCerto.push(vazioCombina());
       return { visivel: !grupo.hidden && !grupo.disabled, avisoOculto: amostra.querySelector('[data-status-unico]').hidden,
-        soTestado, salvo, salvoCategoria, todosDaCategoria };
+        soTestado, salvo, salvoCategoria, todosDaCategoria, vazioCerto };
     } finally {
       ferramentas[0].status = original;
       amostra.remove();
     }
   });
   assert.deepEqual(resultado, { visivel: true, avisoOculto: true, soTestado: 1, salvo: 'testado', salvoCategoria: 'instagram',
-    todosDaCategoria: ferramentas.filter((f) => f.categoria === 'instagram').length });
+    todosDaCategoria: ferramentas.filter((f) => f.categoria === 'instagram').length, vazioCerto: [true, true, true] });
 }
 
 // T-26: atalhos por teclado preservam a rota e levam o foco para seções reais.
@@ -423,6 +429,9 @@ async function conferirBusca(pagina, navegar) {
   const resultados = pagina.locator('[data-resultados-busca] .cartao__link');
   const contagem = pagina.locator('[data-contagem-busca]');
   const lerLinks = () => resultados.evaluateAll((links) => links.map((a) => a.getAttribute('href')));
+  // A contagem espera ~300 ms sem digitação antes de ser anunciada (T-32).
+  const esperarContagem = (texto) => pagina.waitForFunction(
+    (t) => document.querySelector('[data-contagem-busca]').textContent === t, texto, { timeout: 3000 });
   const conferirUnicos = async () => {
     const links = await lerLinks();
     assert.equal(new Set(links).size, links.length, 'busca repetiu um destino');
@@ -458,11 +467,11 @@ async function conferirBusca(pagina, navegar) {
   assert.deepEqual(await lerLinks(), graca, 'acentos, maiúsculas ou espaços alteraram resultados');
   await campo.fill('otimizadores');
   assert.deepEqual(await lerLinks(), ['#/ia-sem-labia/otimizadores-de-pc'], 'chamada e artigo duplicados');
-  assert.equal(await contagem.textContent(), '1 resultado');
+  await esperarContagem('1 resultado');
   await campo.fill('zzzz-sem-resultados-92837');
   assert.equal(await resultados.count(), 0);
   assert.equal(await pagina.locator('[data-vazio-busca]').isVisible(), true);
-  assert.equal(await contagem.textContent(), '0 resultados');
+  await esperarContagem('0 resultados');
   await campo.fill('<img src=x onerror=alert(1)>');
   assert.equal(await pagina.locator('[data-resultados-busca] img').count(), 0, 'termo virou HTML');
   await pagina.getByRole('button', { name: 'Limpar busca' }).click();

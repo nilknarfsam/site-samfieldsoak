@@ -386,7 +386,10 @@ process.exit(falhas ? 1 : 0);
 
 ### T-32 · Pacote de manutenção
 
-- **Plano aprovado:** Franklin escolheu em 22/11/2026, para depois da T-31. Itens da lista "Manutenção proposta após esta rodada" abaixo, mais a mensagem de lista vazia nos filtros da IA sem lábia.
+- **Plano aprovado:** Franklin escolheu em 22/11/2026, para depois da T-31. Itens da lista "Manutenção proposta após esta rodada" abaixo, mais a mensagem de lista vazia nos filtros da IA sem lábia. Feita pelo Claude Code em 03/12/2026 (branch `feat/t32-manutencao`), com o ok do Franklin.
+- **Arquivos:** `js/modules/templates.js`, `js/modules/leitura-ia.js`, `html/ia-lista.html`, `js/telas/ia-lista.js`, `js/modules/busca.js`, `js/telas/busca.js`, `ferramentas/testar-rotas.mjs`, docs.
+- **O que mudou:** o aviso de escopo dos artigos IA fica antes do índice "Nesta página" e **continua contando** na leitura estimada (decisão: é texto que a pessoa lê); a lista da IA sem lábia mostra "Nenhum artigo com esses filtros" quando a combinação não deixa nenhum card; o índice da busca usa `rotaNovidade`; os resultados da busca mudam a cada tecla, mas a contagem (`role="status"`) só é anunciada depois de 300 ms sem digitar (Buscar e Limpar anunciam na hora).
+- **Fica para depois:** conferir as capturas quando o primeiro artigo com outro status fizer o filtro de status reaparecer.
 
 ## Manutenção proposta após esta rodada
 

@@ -36,7 +36,9 @@ export function iniciarLeituraIa(alvo) {
   texto.querySelectorAll('.galeria, .visualmente-oculto').forEach((el) => el.remove());
   // Separar os nós de texto evita juntar palavras entre itens ou células adjacentes.
   const nos = document.createTreeWalker(texto, NodeFilter.SHOW_TEXT);
-  const trechos = [alvo.querySelector('h1').textContent, alvo.querySelector('.lead').textContent];
+  // O aviso de escopo fica antes do índice, fora do corpo, mas também é lido: entra na estimativa.
+  const trechos = [alvo.querySelector('h1').textContent, alvo.querySelector('.lead').textContent,
+    alvo.querySelector('[data-aviso-ia]')?.textContent || ''];
   while (nos.nextNode()) trechos.push(nos.currentNode.textContent);
   const palavras = trechos.join(' ').trim().split(/\s+/).filter(Boolean).length;
   const minutos = Math.max(1, Math.ceil(palavras / 200));

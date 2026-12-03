@@ -18,20 +18,29 @@ export function iniciarBusca(app) {
     const temTermo = Boolean(normalizarBusca(campo.value));
     const resultados = buscarNoIndice(indice, campo.value);
     renderizarLista(lista, resultados, resultadoBusca);
-    contagem.textContent = temTermo
+    vazio.hidden = !temTermo || resultados.length > 0;
+    return temTermo
       ? (resultados.length === 1 ? '1 resultado' : `${resultados.length} resultados`)
       : 'Digite um assunto para buscar no site.';
-    vazio.hidden = !temTermo || resultados.length > 0;
+  };
+  // Os resultados mudam a cada tecla; a contagem (role="status") só é anunciada
+  // depois de uma pausa na digitação, para o leitor de tela não falar a cada letra.
+  let espera;
+  const anunciar = (texto) => { clearTimeout(espera); contagem.textContent = texto; };
+  const atualizarDigitando = () => {
+    const texto = atualizar();
+    clearTimeout(espera);
+    espera = setTimeout(() => { contagem.textContent = texto; }, 300);
   };
   // O termo vive somente no campo desta tela: não entra na URL, armazenamento ou contador.
   campo.value = '';
-  form.addEventListener('input', atualizar);
-  form.addEventListener('submit', (e) => { e.preventDefault(); atualizar(); });
+  form.addEventListener('input', atualizarDigitando);
+  form.addEventListener('submit', (e) => { e.preventDefault(); anunciar(atualizar()); });
   form.addEventListener('reset', (e) => {
     e.preventDefault();
     campo.value = '';
-    atualizar();
+    anunciar(atualizar());
     campo.focus();
   });
-  atualizar();
+  anunciar(atualizar());
 }

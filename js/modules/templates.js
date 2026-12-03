@@ -111,10 +111,10 @@ export function detalheFerramenta(f, relacionadas) {
       ${f.status === 'analisado' ? '<p class="nota">Analisado a partir de fontes públicas. Ainda não testado por mim.</p>' : ''}
       ${botaoCompartilhar()}
     </header>
+    ${f.aviso ? `<div class="aviso" role="note" data-aviso-ia><p><strong>${escapar(f.aviso)}</strong></p></div>` : ''}
     <nav class="indice-artigo" aria-label="Nesta página" data-indice-artigo hidden></nav>
     <div data-corpo-ia>`);
 
-  if (f.aviso) partes.push(`<div class="aviso" role="note"><p><strong>${escapar(f.aviso)}</strong></p></div>`);
   if (tem(f.promete)) partes.push(bloco('O que promete', `<ul class="lista-marcada">${itens(f.promete)}</ul>`));
   if (tem(f.verdade)) partes.push(bloco('O que é verdade', `<ul class="lista-marcada">${itens(f.verdade)}</ul>`, ' <span class="selo selo--verdade">Verdade</span>', 'bloco--verdade'));
   if (tem(f.quemFaz)) partes.push(bloco('Quem faz o quê', `<div class="quem-faz">${f.quemFaz.map((q) => `
