@@ -27,3 +27,58 @@ export function animarCartoes(container, seletor = '[data-animar]') {
     reiniciar(item, 'mov-cartao');
   });
 }
+
+const SELETOR_REVELAR = '.home-bloco, .bloco, .secao-musica, [data-revelar]';
+let observadorRevelar = null;
+let focoRevelarLigado = false;
+
+function revelarNoFoco(evento) {
+  const bloco = evento.target.closest?.('.revelar:not(.revelar--visivel)');
+  if (!bloco) return;
+  bloco.classList.add('revelar--visivel');
+  observadorRevelar?.unobserve(bloco);
+}
+
+// Revela blocos que começam abaixo da dobra quando entram na área visível.
+export function revelarAoRolar(app) {
+  if (observadorRevelar) {
+    observadorRevelar.disconnect();
+    observadorRevelar = null;
+  }
+
+  // Quem pediu menos movimento vê todos os blocos já no lugar, sem esconder nada.
+  if (prefereMenosMovimento()) return;
+  // Navegadores sem IntersectionObserver mantêm o conteúdo sempre visível.
+  if (!('IntersectionObserver' in window)) return;
+  // Capturas automáticas do CI precisam ver a página inteira sem precisar rolar.
+  if (navigator.webdriver) return;
+
+  // Teclado nunca cai em conteúdo invisível: revela na hora ao receber foco.
+  if (!focoRevelarLigado) {
+    app.addEventListener('focusin', revelarNoFoco);
+    focoRevelarLigado = true;
+  }
+
+  const alturaTela = window.innerHeight;
+  const alvos = [];
+  for (const alvo of app.querySelectorAll(SELETOR_REVELAR)) {
+    if (alvo.hasAttribute('hidden')) continue;
+    if (alvo.parentElement?.closest(SELETOR_REVELAR)) continue;
+    // Só esconde o que está abaixo da dobra para a primeira tela não piscar.
+    if (alvo.getBoundingClientRect().top <= alturaTela) continue;
+    alvo.classList.add('revelar');
+    alvos.push(alvo);
+  }
+
+  if (!alvos.length) return;
+
+  observadorRevelar = new IntersectionObserver((entradas, obs) => {
+    for (const entrada of entradas) {
+      if (!entrada.isIntersecting) continue;
+      entrada.target.classList.add('revelar--visivel');
+      obs.unobserve(entrada.target);
+    }
+  }, { rootMargin: '0px 0px -10% 0px', threshold: 0 });
+
+  for (const alvo of alvos) observadorRevelar.observe(alvo);
+}

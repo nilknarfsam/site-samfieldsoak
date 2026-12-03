@@ -407,3 +407,49 @@ As duas observações da revisão #39 não eram bloqueantes. A busca foi aprovad
 - **Arquivos** — `html/sentinela.html` e `css/componentes.css`.
 - **Plano aprovado em 02/12/2026** — trazer o download e a captura principal para o topo. Mostrar os dois lado a lado no desktop e empilhados no celular. Aproximar a captura da lista de funções e alinhar as seções de privacidade e limites.
 - **Pronto quando** — `#/sentinela` mantém o download oficial e as duas capturas, com um único título principal, navegação por teclado e sem rolagem horizontal em 390 px e 1280 px.
+
+## Pacote "mais dinâmico e mais profissional" (T-34 a T-42)
+
+- **Plano aprovado:** Franklin aprovou em 03/12/2026 o pacote proposto pelo Claude depois de olhar o site em 390 e 1280 px. Diagnóstico: na home quase tudo é a mesma caixa com borda laranja, nada reage à rolagem e as novidades da home são linhas iguais sem imagem.
+- **Como trabalhamos:** fluxo de três motores. O Claude especifica e revisa; o Gemini (Antigravity) escreve o código volumoso; o Codex gera imagens. Uma tarefa por PR, testes em 390/1280 px, merge só pelo Franklin.
+- **Regras do pacote:** JavaScript puro, sem biblioteca nova; só `transform` e `opacity` nas animações; `prefers-reduced-motion` respeitado (só fade ou nada); contraste ≥ 4,5:1 e foco visível; nenhum rastreador novo.
+
+### Fase 1 · Mais dinâmico
+
+#### T-34 · Seções que aparecem ao rolar
+- **Arquivos:** `js/modules/movimento.js`, `js/modules/roteador.js`, `css/componentes.css`, docs.
+- **Lógica:** um `IntersectionObserver` por tela. Só os blocos que começam **abaixo da dobra** ganham a classe de entrada; o que já está visível não pisca. Cada bloco revela uma vez. Sem suporte, com "reduzir movimento" ou em navegador automatizado (capturas do CI), nada fica escondido.
+- **Pronto quando:** home, Música, Sobre, Sentinela e artigos sobem de leve ao rolar; nenhum conteúdo fica invisível sem JS, ao imprimir ou ao pular por âncora; testes ✅ em 390/1280 px.
+- **Situação:** feita em 03/12/2026 (branch `feat/t34-revelar-ao-rolar`). Código pelo Gemini (Antigravity); tokens `--deslocamento-revelar` e `--duracao-revelar` movidos para `variaveis.css` e revisão pelo Claude. Achado para a T-35: trocar de página muito rápido deixa um `AbortError` da View Transition no console (já existia antes).
+
+#### T-35 · Capa que "voa" do cartão para a página do álbum
+- **Arquivos:** `js/modules/roteador.js`, templates dos cartões de álbum, `css/componentes.css`.
+- **Lógica:** a View Transition de página já existe (V-12). Acrescentar `view-transition-name` só na capa clicada e na capa do álbum aberto, para a imagem fazer o caminho entre as duas. Navegador sem suporte continua com o fade.
+- **Pronto quando:** abrir e voltar de um álbum anima a capa sem saltos; nada muda com "reduzir movimento".
+
+#### T-36 · Home mais viva
+- **Arquivos:** `js/telas/inicio.js`, `html/inicio.html`, `css/componentes.css`.
+- **Lógica:** números do topo contam até o valor quando aparecem (o leitor de tela lê só o valor final); mosaico de capas com movimento bem lento e botão de pausa; novidades da home em cartões com imagem num carrossel horizontal com `scroll-snap`.
+- **Pronto quando:** movimento pausável, sem rolagem lateral da página em 390 px, carrossel usável por teclado.
+
+### Fase 2 · Mais profissional
+
+#### T-37 · Hierarquia visual da home
+- Um destaque forte (último lançamento); demais blocos em superfícies mais limpas, laranja só como acento; fundo das seções alternado para dar ritmo. Tokens só em `css/variaveis.css`.
+
+#### T-38 · Leitura dos artigos
+- Barra fina de progresso de leitura no topo, medida de texto confortável e botão para copiar o link de cada seção (Novidades, IA sem lábia, Palavra). O link copiado não altera o hash usado pelo roteador.
+
+#### T-39 · Carregamento elegante
+- Esqueleto enquanto a view carrega (só quando demorar mais de ~150 ms) e tela de erro amigável com "Tentar de novo".
+
+### Fase 3 · Cara de app
+
+#### T-40 · Instalar no celular (PWA)
+- `manifest.webmanifest`, ícones (gerados pelo Codex, aprovados pelo Franklin) e service worker com cache das páginas já visitadas. Sem coleta de dados; o GoatCounter continua igual.
+
+#### T-41 · Página Projetos
+- Portfólio de desenvolvedor: Sentinela e projetos do GitHub em cartões, com dados em `js/dados/projetos.js`. Texto aprovado pelo Franklin antes de publicar.
+
+#### T-42 · Desempenho
+- Imagens com `srcset`/tamanhos certos e auditoria Lighthouse antes e depois, com os números no PR.
