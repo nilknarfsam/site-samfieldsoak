@@ -319,6 +319,12 @@ article[data-detalhe] h1 { font-size: var(--texto-h1-detalhe); }
 ::view-transition-old(root) { animation: sair-tela var(--duracao-toque) ease-in both; }
 ::view-transition-new(root) { animation: entrar-tela-sobe var(--duracao-media) var(--curva-saida) both; }
 
+@media (prefers-reduced-motion: no-preference) {
+  .capa--transicao { view-transition-name: capa-album; }
+  ::view-transition-group(capa-album) { animation-duration: var(--duracao-media); animation-timing-function: var(--curva-saida); }
+  ::view-transition-group(topo) { z-index: 1; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .menu__lista { transform: none; }
   ::view-transition-new(root) { animation-name: entrar-tela; }   /* só opacidade */

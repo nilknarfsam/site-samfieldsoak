@@ -426,6 +426,7 @@ As duas observações da revisão #39 não eram bloqueantes. A busca foi aprovad
 - **Arquivos:** `js/modules/roteador.js`, templates dos cartões de álbum, `css/componentes.css`.
 - **Lógica:** a View Transition de página já existe (V-12). Acrescentar `view-transition-name` só na capa clicada e na capa do álbum aberto, para a imagem fazer o caminho entre as duas. Navegador sem suporte continua com o fade.
 - **Pronto quando:** abrir e voltar de um álbum anima a capa sem saltos; nada muda com "reduzir movimento".
+- **Situação:** implementada em 04/12/2026. A volta para a discografia recupera a posição do cartão, e navegações mais recentes encerram transições que ainda estão em andamento.
 
 #### T-36 · Home mais viva
 - **Arquivos:** `js/telas/inicio.js`, `html/inicio.html`, `css/componentes.css`.
