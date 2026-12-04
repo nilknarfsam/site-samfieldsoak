@@ -546,11 +546,67 @@ function acompanharNavegacao(pagina, registrarErro) {
   };
 }
 
+async function conferirTransicaoDeCapa(pagina, largura) {
+  const erros = [];
+  pagina.on('pageerror', (erro) => erros.push(erro.message));
+  pagina.on('console', (mensagem) => { if (mensagem.type() === 'error' && mensagem.text().includes('[roteador]')) erros.push(mensagem.text()); });
+  await pagina.addInitScript(() => {
+    const iniciar = document.startViewTransition.bind(document);
+    const capasNomeadas = () => [...document.querySelectorAll('#app .capa')]
+      .filter((capa) => getComputedStyle(capa).viewTransitionName === 'capa-album')
+      .map((capa) => capa.classList.contains('cartao-album__capa') ? 'cartão' : 'detalhe');
+    window.transicoesTeste = [];
+    document.startViewTransition = (atualizar) => {
+      const antes = capasNomeadas();
+      const transicao = iniciar(() => {
+        atualizar();
+        window.transicoesTeste.push({ antes, depois: capasNomeadas() });
+      });
+      if (window.trocarAntesDaCaptura) {
+        window.trocarAntesDaCaptura = false;
+        location.hash = '#/sobre';
+      }
+      return transicao;
+    };
+  });
+  await pagina.goto(`${BASE}/#/musica/discografia`);
+  const cartao = pagina.locator('#discografia .cartao-album').first();
+  const capa = cartao.locator('.cartao-album__capa');
+  await capa.scrollIntoViewIfNeeded();
+  await capa.locator('img').evaluate((img) => img.decode());
+  await pagina.evaluate(() => document.fonts.ready);
+  await capa.evaluate((elemento) => elemento.scrollIntoView({ block: 'center', behavior: 'instant' }));
+  const topoCartao = (await capa.boundingBox()).y;
+  await cartao.press('Enter');
+  await pagina.waitForFunction(() => window.transicoesTeste.length === 1 && !document.querySelector('.capa--transicao'));
+  await pagina.goBack();
+  await pagina.waitForFunction(() => window.transicoesTeste.length === 2 && !document.querySelector('.capa--transicao'));
+  assert.deepEqual(await pagina.evaluate(() => window.transicoesTeste), [
+    { antes: ['cartão'], depois: ['detalhe'] }, { antes: ['detalhe'], depois: ['cartão'] },
+  ]);
+  assert.ok(Math.abs((await capa.boundingBox()).y - topoCartao) <= 2, `capa voltou fora da posição em ${largura}px`);
+
+  await pagina.emulateMedia({ reducedMotion: 'reduce' });
+  await cartao.click();
+  await pagina.waitForFunction(() => window.transicoesTeste.length === 3);
+  assert.deepEqual(await pagina.evaluate(() => window.transicoesTeste[2]), { antes: [], depois: [] });
+
+  await pagina.evaluate(() => { window.trocarAntesDaCaptura = true; location.hash = '#/musica'; });
+  await pagina.waitForFunction(() => location.hash === '#/sobre' && document.querySelector('#app h1')?.textContent.includes('Sobre'));
+  assert.deepEqual(erros, []);
+}
+
 const navegador = await chromium.launch();
 const falhas = [];
 if (CAPTURAS) await mkdir(join(RAIZ, 'ferramentas/capturas'), { recursive: true });
 
 for (const largura of LARGURAS) {
+  const pagina = await navegador.newPage({ viewport: { width: largura, height: 900 } });
+  await pagina.route('https://gc.zgo.at/count.js', (r) => r.fulfill({ contentType: 'text/javascript', body: '' }));
+  try { await conferirTransicaoDeCapa(pagina, largura); }
+  catch (e) { falhas.push(`${largura}px transição de capa: ${e.message}`); }
+  await pagina.close();
+
   for (const rota of rotas) {
     // Uma página por rota: requisições canceladas na anterior não contaminam a próxima.
     const pagina = await navegador.newPage({ viewport: { width: largura, height: 900 } });

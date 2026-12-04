@@ -1,12 +1,29 @@
 import { marcarMenuAtivo, fecharMenu } from './menu.js';
 import { telaErro } from './templates.js';
-import { animarTela, revelarAoRolar } from './movimento.js';
+import { animarTela, prefereMenosMovimento, revelarAoRolar } from './movimento.js';
 import { contarVisita } from './contador.js';
 import { encerrarPlayerAtivo } from './player.js';
 
 const NOME_SITE = 'Franklin Carvalho';
 let rotas = {}, app, navegacaoAtual = 0, primeiraTela = true;
+let hashRenderizado, cartaoClicado, retornoCapa, transicaoAtiva;
 const cache = new Map();
+const CAPA_CARTAO = '.cartao-album__capa';
+const CAPA_DETALHE = '.album-topo__capa .capa';
+const CAPA_EM_TRANSICAO = 'capa--transicao';
+
+function guardarCartao(evento) {
+  const cartao = evento.target.closest('.cartao-album');
+  if (!cartao || evento.defaultPrevented || evento.button !== 0 ||
+      evento.ctrlKey || evento.metaKey || evento.shiftKey || evento.altKey) return;
+  const destino = cartao.hash;
+  if (destino !== location.hash && location.hash === hashRenderizado) {
+    cartaoClicado = {
+      cartao, origem: location.hash, destino, rolagem: window.scrollY,
+      veioDoCatalogo: Boolean(cartao.closest('#discografia')),
+    };
+  }
+}
 
 async function carregarView(caminho) {
   if (!cache.has(caminho)) {
@@ -31,12 +48,28 @@ async function renderizar() {
   const ancora = segundo && (!rota.detalhe || (rota.ancoras || []).includes(segundo)) ? segundo : null;
   const alvoRota = segundo && rota.detalhe && !ancora ? rota.detalhe : rota;
   const esta = ++navegacaoAtual;                 // descarta resposta atrasada (condição de corrida)
+  const hash = location.hash;
+  const clique = cartaoClicado;
+  cartaoClicado = null;
+  transicaoAtiva?.skipTransition();
+  app.querySelector(`.${CAPA_EM_TRANSICAO}`)?.classList.remove(CAPA_EM_TRANSICAO);
   app.setAttribute('aria-busy', 'true');
   let html, titulo = rota.titulo, ok = true;
   try { html = await carregarView(alvoRota.view); }
   catch (erro) { console.error('[roteador]', erro); ok = false; titulo = 'Página indisponível'; html = telaErro(titulo, navigator.onLine ? 'Conteúdo não encontrado.' : 'Você parece estar sem conexão.'); }
   if (esta !== navegacaoAtual) return;
+
+  const transicaoNativa = document.startViewTransition && !primeiraTela;
+  const animarCapa = transicaoNativa && ok && !prefereMenosMovimento();
+  const ida = clique?.destino === hash && app.contains(clique.cartao) ? clique : null;
+  const volta = retornoCapa && retornoCapa.destino === hashRenderizado &&
+    (hash === retornoCapa.origem || (nome === 'musica' && !segundo && retornoCapa.veioDoCatalogo));
+  const retorno = animarCapa && volta ? retornoCapa : null;
+  const capaAnterior = animarCapa && (ida ? ida.cartao.querySelector(CAPA_CARTAO) : retorno && app.querySelector(CAPA_DETALHE));
+  let capaNova;
+
   const trocarConteudo = () => {
+    if (esta !== navegacaoAtual) return;
     encerrarPlayerAtivo();
     const molde = document.createElement('template');
     molde.innerHTML = html;
@@ -46,16 +79,39 @@ async function renderizar() {
     if (ok && alvoRota.iniciar) {
       try { titulo = alvoRota.iniciar(app, segundo) || titulo; } catch (e) { console.error('[roteador]', e); }
     }
-    window.scrollTo({ top: 0, behavior: 'instant' });   // pula direto: o smooth do CSS é só para as âncoras
+    if (capaAnterior && ida) capaNova = app.querySelector(CAPA_DETALHE);
+    if (retorno) {
+      const cartao = [...app.querySelectorAll('.cartao-album')].find((item) => item.hash === retorno.destino);
+      // O cartão já estava visível na ida. Na volta, entra direto no quadro da transição.
+      cartao?.closest('.mov-cartao')?.classList.remove('mov-cartao');
+      if (capaAnterior) capaNova = cartao?.querySelector(CAPA_CARTAO);
+    }
+    capaNova?.classList.add(CAPA_EM_TRANSICAO);
+    retornoCapa = ida && capaNova ? {
+      origem: ida.origem, destino: ida.destino, rolagem: ida.rolagem, veioDoCatalogo: ida.veioDoCatalogo,
+    } : null;
+    hashRenderizado = hash;
+    window.scrollTo({ top: retorno?.rolagem ?? 0, behavior: 'instant' });
   };
   // Transição nativa entre páginas (docs/11, V-12) quando o navegador tem; senão, o fade de sempre.
   // Na primeira tela não há "antes", então troca direto.
-  if (document.startViewTransition && !primeiraTela) {
+  if (transicaoNativa) {
     document.documentElement.classList.add('vt-ativa');
-    await document.startViewTransition(trocarConteudo).updateCallbackDone.catch((e) => console.error('[roteador]', e));
+    if (capaAnterior) capaAnterior.classList.add(CAPA_EM_TRANSICAO);
+    const transicao = document.startViewTransition(trocarConteudo);
+    transicaoAtiva = transicao;
+    transicao.ready.catch((e) => { if (e.name !== 'AbortError') console.error('[roteador]', e); });
+    const limpar = () => {
+      if (transicaoAtiva !== transicao) return;
+      transicaoAtiva = null;
+      capaNova?.classList.remove(CAPA_EM_TRANSICAO);
+    };
+    transicao.finished.then(limpar, limpar);
+    await transicao.updateCallbackDone.catch((e) => console.error('[roteador]', e));
   } else {
     trocarConteudo();
   }
+  if (esta !== navegacaoAtual) return;
   primeiraTela = false;
   document.title = NOME_SITE + ' | ' + titulo;
   contarVisita();
@@ -64,11 +120,13 @@ async function renderizar() {
   const secaoAncora = ancora && document.getElementById(ancora);
   const alvo = secaoAncora || app.querySelector('h1');
   if (alvo) { alvo.setAttribute('tabindex', '-1'); alvo.focus({ preventScroll: true }); } // foco gerenciado para leitor de tela
-  if (secaoAncora) secaoAncora.scrollIntoView();
+  if (secaoAncora && !retorno) secaoAncora.scrollIntoView();
 }
 
 export function iniciarRoteador(mapa) {
   rotas = mapa; app = document.getElementById('app');
+  // O roteador posiciona cada tela. O histórico não deve mover o cartão depois da captura.
+  history.scrollRestoration = 'manual';
   window.addEventListener('pagehide', encerrarPlayerAtivo);
   window.addEventListener('hashchange', () => {
     if (!location.hash.startsWith('#/')) return;  // âncoras comuns (ex.: #app) não são rotas
@@ -76,5 +134,8 @@ export function iniciarRoteador(mapa) {
   });
   if (document.readyState === 'loading') window.addEventListener('DOMContentLoaded', renderizar);
   else renderizar();
-  app.addEventListener('click', (e) => { if (e.target.closest('[data-acao="recarregar-view"]')) renderizar(); });
+  app.addEventListener('click', (e) => {
+    if (e.target.closest('[data-acao="recarregar-view"]')) renderizar();
+    else guardarCartao(e);
+  });
 }
