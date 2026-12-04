@@ -125,6 +125,8 @@ async function renderizar() {
 
 export function iniciarRoteador(mapa) {
   rotas = mapa; app = document.getElementById('app');
+  // O roteador posiciona cada tela. O histórico não deve mover o cartão depois da captura.
+  history.scrollRestoration = 'manual';
   window.addEventListener('pagehide', encerrarPlayerAtivo);
   window.addEventListener('hashchange', () => {
     if (!location.hash.startsWith('#/')) return;  // âncoras comuns (ex.: #app) não são rotas

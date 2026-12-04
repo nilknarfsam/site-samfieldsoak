@@ -575,6 +575,7 @@ async function conferirTransicaoDeCapa(pagina, largura) {
   await capa.scrollIntoViewIfNeeded();
   await capa.locator('img').evaluate((img) => img.decode());
   await pagina.evaluate(() => document.fonts.ready);
+  await capa.evaluate((elemento) => elemento.scrollIntoView({ block: 'center', behavior: 'instant' }));
   const topoCartao = (await capa.boundingBox()).y;
   await cartao.press('Enter');
   await pagina.waitForFunction(() => window.transicoesTeste.length === 1 && !document.querySelector('.capa--transicao'));
