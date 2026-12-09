@@ -104,6 +104,9 @@
   --miniatura-novidade: 56px;     /* capa ou ícone dos cartões de novidade (4:5) */
   --miniatura-novidade-md: 88px;  /* a partir de 768px */
   --opacidade-mosaico: 0.55;  /* capas ao fundo do topo da home */
+  --escala-mosaico: 1.12;     /* T-36: zoom das capas para a deriva não mostrar a borda */
+  --largura-cartao-carrossel: 72%;
+  --proporcao-midia-novidade: 16 / 10;  /* T-36: imagem dos cartões de novidade da home */  /* T-36: cartão das novidades no celular (o próximo aparece pela metade) */
 
   /* Layout */
   --container: 72rem;
@@ -122,5 +125,7 @@
   --deslocamento-entrada: 8px;
   --deslocamento-revelar: 24px;   /* T-34: blocos que aparecem ao rolar */
   --duracao-revelar: 480ms;
+  --duracao-contagem: 900ms;      /* T-36: números do topo contando até o valor */
+  --duracao-mosaico: 40s;         /* T-36: deriva lenta das capas no topo da home */
   --escala-toque: 0.97;
 }

@@ -149,11 +149,36 @@ article[data-detalhe] h1 { font-size: var(--texto-h1-detalhe); }
 
 .novidade { margin-bottom: var(--esp-5); }
 .novidade__rotulo { color: var(--cor-destaque); }
-.novidade .cartao { flex-direction: row; align-items: center; gap: var(--esp-3); text-decoration: none; color: var(--cor-texto); }
-.novidade .cartao__imagem { width: var(--miniatura-novidade); flex: none; }
-.novidade__texto { flex: 1; min-width: 0; }
+.novidade .cartao { text-decoration: none; color: var(--cor-texto); padding: var(--esp-2); }
+.novidade__texto { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--esp-1); padding-inline: var(--esp-1); }
 .novidade__texto strong { display: block; font-family: var(--fonte-titulo); text-transform: uppercase; font-size: var(--texto-md); line-height: 1.15; }
-.novidade__texto span { color: var(--cor-texto-suave); font-size: var(--texto-xs); }
+.novidade__texto span { color: var(--cor-texto-suave); font-size: var(--texto-xs); font-family: var(--fonte-mono); }
+.novidade__mais { padding: 0 var(--esp-1) var(--esp-1); font-family: var(--fonte-mono); font-size: var(--texto-xs); color: var(--cor-destaque); font-weight: 700; }
+.novidade__midia { display: block; width: 100%; aspect-ratio: var(--proporcao-midia-novidade); object-fit: cover; object-position: top; border-radius: var(--raio-pequeno); background: var(--cor-superficie-alta); }
+.novidade__midia--tema { display: grid; place-items: center; color: var(--cor-destaque); font-size: var(--texto-h1); background: linear-gradient(150deg, var(--cor-superficie-alta), var(--cor-fundo)); }
+.novidade__midia--palavra { color: var(--cor-palavra); }
+.novidade__midia .icone { width: 1em; height: 1em; }
+
+/* Carrossel das novidades da home (T-36): rola para o lado com scroll-snap. No celular vaza até a
+   borda da tela e o cartão seguinte aparece pela metade, como dica; a partir de 768px os três cabem
+   lado a lado. O padding em volta deixa o contorno de foco visível dentro da área que rola; o Tab
+   leva a cada cartão e a home rola o carrossel até ele. Seletor com .novidade para vencer o
+   .lista-limpa (utilitarios.css vem depois). */
+.novidade .novidades-carrossel {
+  display: grid; grid-auto-flow: column; grid-auto-columns: var(--largura-cartao-carrossel);
+  gap: var(--esp-3); overflow-x: auto; overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory; scroll-padding-inline: var(--esp-3);
+  margin: calc(var(--esp-2) * -1) calc(var(--esp-3) * -1) 0; padding: var(--esp-2) var(--esp-3);
+  scrollbar-width: thin; scrollbar-color: var(--cor-borda) transparent;
+}
+.novidades-carrossel > li { scroll-snap-align: start; display: flex; min-width: 0; }
+.novidades-carrossel .cartao { flex: 1; }
+@media (min-width: 768px) {
+  .novidade .novidades-carrossel {
+    grid-auto-columns: calc((100% - 2 * var(--esp-3)) / 3);
+    margin-inline: calc(var(--esp-2) * -1); padding-inline: var(--esp-2); scroll-padding-inline: var(--esp-2);
+  }
+}
 
 /* ---------- Filtros ---------- */
 /* Busca: campo e ação na mesma linha, inclusive no celular. */
@@ -498,6 +523,25 @@ article[data-detalhe] h1 { font-size: var(--texto-h1-detalhe); }
 }
 @media (min-width: 768px) { .home-topo__mosaico { grid-template-columns: repeat(5, 1fr); } }
 .home-topo__mosaico img { width: 100%; aspect-ratio: 1; object-fit: cover; display: block; }
+/* Deriva bem lenta das capas (T-36), só transform. O zoom leve garante que a borda nunca apareça.
+   Botão de pausa no canto (WCAG 2.2.2); com "reduzir movimento" fica tudo parado e o botão some. */
+@keyframes deriva-mosaico {
+  from { transform: scale(var(--escala-mosaico)) translate(-2%, -1.5%); }
+  to { transform: scale(var(--escala-mosaico)) translate(2%, 1.5%); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .home-topo__mosaico { animation: deriva-mosaico var(--duracao-mosaico) ease-in-out infinite alternate; }
+  .home-topo--pausado .home-topo__mosaico { animation-play-state: paused; }
+}
+.botao-mosaico {
+  position: absolute; top: var(--esp-2); right: var(--esp-2); z-index: 1;
+  display: grid; place-items: center; width: var(--toque-minimo); height: var(--toque-minimo);
+  border: var(--borda); border-radius: 50%; background: var(--cor-veu-forte); color: var(--cor-texto);
+  cursor: pointer; transition: border-color var(--duracao-rapida) var(--curva-hover);
+}
+.botao-mosaico[hidden] { display: none; }
+.botao-mosaico .icone { width: 1rem; height: 1rem; }
+@media (hover: hover) and (pointer: fine) { .botao-mosaico:hover { border-color: var(--cor-texto); } }
 .home-topo::before {
   content: ''; position: absolute; inset: 0; z-index: -1;
   /* Véu forte no centro (texto legível) e mais leve nas bordas (capas aparecem). */
@@ -526,7 +570,7 @@ article[data-detalhe] h1 { font-size: var(--texto-h1-detalhe); }
   .home-topo .numeros { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--esp-2); width: 100%; padding: var(--esp-3) var(--esp-2); }
   .home-topo .numero strong { font-size: var(--texto-lg); }
   .home-topo .numero--texto strong { font-size: var(--texto-base); }
-  .home-topo .numero span { font-size: var(--texto-legenda); line-height: 1.3; text-wrap: balance; }
+  .home-topo .numero > span { font-size: var(--texto-legenda); line-height: 1.3; text-wrap: balance; }
 }
 @media (min-width: 768px) { .home-topo__retrato { width: var(--retrato-home-md); height: var(--retrato-home-md); } }
 .numeros { display: inline-flex; flex-wrap: wrap; justify-content: center; gap: var(--esp-3) var(--esp-5); margin: 0; }
@@ -535,7 +579,9 @@ article[data-detalhe] h1 { font-size: var(--texto-h1-detalhe); }
 .numero { display: flex; flex-direction: column; align-items: center; }
 .numero strong { font-family: var(--fonte-titulo); font-size: var(--texto-h2); color: var(--cor-destaque); line-height: var(--altura-linha-titulo); }
 .numero--texto strong { font-size: var(--texto-lg); }
-.numero span { font-size: var(--texto-xs); color: var(--cor-texto-suave); }
+/* Largura fixa do número enquanto conta (T-36): nada ao redor pula. */
+.numero__valor { display: inline-block; min-width: calc(var(--digitos, 1) * 1ch); font-variant-numeric: tabular-nums; }
+.numero > span { font-size: var(--texto-xs); color: var(--cor-texto-suave); }
 
 .home-bloco { margin-top: var(--esp-6); }
 

@@ -82,3 +82,52 @@ export function revelarAoRolar(app) {
 
   for (const alvo of alvos) observadorRevelar.observe(alvo);
 }
+
+// T-36: números que contam até o valor quando aparecem na tela.
+// O elemento com data-contar é só visual (aria-hidden); o valor final fica num texto oculto ao lado,
+// então o leitor de tela lê o número certo de uma vez. Menos movimento, sem IntersectionObserver ou
+// navegador automatizado: o número já aparece pronto.
+let observadorContar = null;
+
+function duracaoDoToken(nome, padrao) {
+  const valor = parseFloat(getComputedStyle(document.documentElement).getPropertyValue(nome));
+  return Number.isFinite(valor) ? valor : padrao;
+}
+
+function contar(elemento, duracao) {
+  const final = Number(elemento.dataset.contar);
+  let inicio = null;
+  elemento.textContent = '0';
+  const passo = (agora) => {
+    if (!elemento.isConnected) return;
+    inicio ??= agora;   // conta a partir do primeiro quadro desenhado
+    const t = Math.min(1, (agora - inicio) / duracao);
+    const suave = 1 - (1 - t) ** 3;   // começa rápido e assenta devagar
+    elemento.textContent = String(Math.round(final * suave));
+    if (t < 1) requestAnimationFrame(passo);
+  };
+  requestAnimationFrame(passo);
+}
+
+export function contarAoAparecer(container) {
+  observadorContar?.disconnect();
+  observadorContar = null;
+  const alvos = [...container.querySelectorAll('[data-contar]')]
+    .filter((el) => Number.isFinite(Number(el.dataset.contar)));
+  if (!alvos.length || prefereMenosMovimento() || navigator.webdriver || !('IntersectionObserver' in window)) return;
+
+  const duracao = duracaoDoToken('--duracao-contagem', 900);
+  observadorContar = new IntersectionObserver((entradas, obs) => {
+    for (const entrada of entradas) {
+      if (!entrada.isIntersecting) continue;
+      obs.unobserve(entrada.target);
+      contar(entrada.target, duracao);
+    }
+  }, { threshold: 0.6 });
+  const alturaTela = window.innerHeight;
+  for (const alvo of alvos) {
+    // Já visível ao abrir a tela: começa direto, sem esperar o observador (não pisca o valor final).
+    if (alvo.getBoundingClientRect().top < alturaTela) contar(alvo, duracao);
+    else observadorContar.observe(alvo);
+  }
+}

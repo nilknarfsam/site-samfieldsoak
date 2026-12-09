@@ -1,12 +1,12 @@
 import { linksBio } from '../dados/links.js';
-import { novidades, rotaNovidade } from '../dados/novidades.js';
-import { rotuloTema, capaNovidade } from '../modules/templates-novidades.js';
+import { novidades, rotaNovidade, iconesTema } from '../dados/novidades.js';
+import { rotuloTema } from '../modules/templates-novidades.js';
 import { albuns, albumDestaque, salmosCobertos, comoFaco, destaqueSuno } from '../dados/albuns.js';
 import { perfil } from '../dados/perfil.js';
 import { reflexoes } from '../dados/reflexoes.js';
-import { renderizarLista, botaoBio, cartaoNovidade, escapar } from '../modules/templates.js';
+import { renderizarLista, botaoBio, cartaoNovidade, escapar, icone } from '../modules/templates.js';
 import { capaAlbum, seloIA, destaqueFaixaSuno } from '../modules/templates-musica.js';
-import { animarCartoes } from '../modules/movimento.js';
+import { animarCartoes, contarAoAparecer, prefereMenosMovimento } from '../modules/movimento.js';
 import { prepararPlayerSpotify, prepararPlayerSuno } from '../modules/player.js';
 import { protegerCapas } from '../modules/protecao.js';
 import { faixasPrimeiras } from '../dados/primeiras-versoes.js';
@@ -30,10 +30,53 @@ function numeros() {
   const salmos = salmosCobertos().reduce((s, t) => s + (t.ate - t.de + 1), 0);
   const livros = [...new Set(albuns.map((a) => a.base || '').filter((b) => b && !/^Salmos?\b/.test(b)).map((b) => b.split(' ')[0]))];
   return [
-    { valor: String(albuns.length), rotulo: 'álbuns' },
-    { valor: String(salmos), rotulo: 'de 150 salmos' },
+    { valor: String(albuns.length), rotulo: 'álbuns', contar: true },
+    { valor: String(salmos), rotulo: 'de 150 salmos', contar: true },
     livros.length ? { valor: livros.join(' e '), rotulo: 'cartas do Novo Testamento', texto: true } : null,
   ].filter(Boolean);
+}
+
+// Número do topo: a parte visível conta até o valor (movimento.js); o leitor de tela lê só o texto oculto.
+const valorNumero = (n) => (n.contar
+  ? `<span class="numero__valor" data-contar="${escapar(n.valor)}" style="--digitos: ${n.valor.length}" aria-hidden="true">${escapar(n.valor)}</span><span class="visualmente-oculto">${escapar(n.valor)}</span>`
+  : escapar(n.valor));
+
+// Imagem do cartão de novidade na home (T-36), sempre na mesma proporção: a capa do carrossel; senão, a
+// capa do álbum para onde a novidade leva; senão, uma faixa com o ícone e a cor do tema. Decorativa: o título vem abaixo.
+function midiaNovidade(n) {
+  const img = (src) => `<img class="novidade__midia" src="${escapar(src)}" alt="" width="320" height="200" loading="lazy" draggable="false">`;
+  if (n.carrossel?.capa) return img(n.carrossel.capa);
+  const slug = /^#\/musica\/([^/]+)$/.exec(n.rota || '')?.[1];
+  const album = slug && albuns.find((a) => a.slug === decodeURIComponent(slug) && a.capa);
+  if (album) return img(`${album.capa}-480.webp`);
+  return `<span class="novidade__midia novidade__midia--tema novidade__midia--${escapar(n.tema)}" aria-hidden="true">${icone(iconesTema[n.tema] || 'brilho')}</span>`;
+}
+
+// Mosaico do topo: deriva bem lenta (só CSS) com botão de pausa. A escolha fica salva no navegador.
+const CHAVE_MOSAICO = 'samfieldsoak-mosaico-pausado';
+
+function prepararPausaMosaico(app) {
+  const topo = app.querySelector('.home-topo');
+  const botao = app.querySelector('[data-pausar-mosaico]');
+  if (!topo || !botao) return;
+  // Capturas automáticas precisam de imagem estável; quem pediu menos movimento não vê animação nem botão.
+  if (navigator.webdriver) topo.classList.add('home-topo--pausado');
+  if (prefereMenosMovimento() || navigator.webdriver) return;
+
+  let pausado = false;
+  try { pausado = localStorage.getItem(CHAVE_MOSAICO) === '1'; } catch { /* sem armazenamento */ }
+  const aplicar = () => {
+    topo.classList.toggle('home-topo--pausado', pausado);
+    botao.setAttribute('aria-pressed', String(pausado));
+    botao.querySelector('[data-icone]').innerHTML = icone(pausado ? 'play' : 'pausa');
+  };
+  aplicar();
+  botao.hidden = false;
+  botao.addEventListener('click', () => {
+    pausado = !pausado;
+    try { localStorage.setItem(CHAVE_MOSAICO, pausado ? '1' : '0'); } catch { /* segue só nesta tela */ }
+    aplicar();
+  });
 }
 
 const retrato = () => (perfil.foto
@@ -95,7 +138,7 @@ export function iniciarInicio(app) {
   app.querySelector('[data-frase]').textContent = perfil.frase;
   app.querySelector('[data-papeis]').innerHTML = perfil.papeis.map((p) => `<li>${escapar(p)}</li>`).join('');
   app.querySelector('[data-numeros]').innerHTML = numeros().map((n) => `
-    <li class="numero${n.texto ? ' numero--texto' : ''}"><strong>${escapar(n.valor)}</strong><span>${escapar(n.rotulo)}</span></li>`).join('');
+    <li class="numero${n.texto ? ' numero--texto' : ''}"><strong>${valorNumero(n)}</strong><span>${escapar(n.rotulo)}</span></li>`).join('');
 
   // Último lançamento
   const destaque = albumDestaque();
@@ -127,12 +170,20 @@ export function iniciarInicio(app) {
   const ultimas = novidades.slice(0, NOVIDADES_NA_HOME);
   if (ultimas.length) {
     app.querySelector('[data-novidade]').innerHTML = ultimas
-      .map((n) => `<li>${cartaoNovidade(n, rotaNovidade(n), rotuloTema(n.tema), capaNovidade(n, 'cartao__imagem', 88, 110))}</li>`).join('');
+      .map((n) => `<li>${cartaoNovidade(n, rotaNovidade(n), rotuloTema(n.tema), midiaNovidade(n))}</li>`).join('');
     app.querySelector('#novidade').hidden = false;
+    // Teclado: o cartão que recebe foco entra inteiro no carrossel (o navegador não rola se ele já aparece
+    // pela metade). Fica para o próximo quadro porque a rolagem do próprio foco cancelaria esta.
+    app.querySelector('[data-novidade]').addEventListener('focusin', (e) => {
+      const item = e.target.closest('li');
+      requestAnimationFrame(() => item?.scrollIntoView({ block: 'nearest', inline: 'start', behavior: prefereMenosMovimento() ? 'auto' : 'smooth' }));
+    });
   }
 
   app.querySelector('[data-frentes]').innerHTML = frentes();
   animarCartoes(app);
+  contarAoAparecer(app);
+  prepararPausaMosaico(app);
   protegerCapas(app);
   app.querySelectorAll('.home-topo__mosaico, .frente__mosaico').forEach((el) => {
     el.addEventListener('contextmenu', (e) => e.preventDefault());

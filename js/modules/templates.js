@@ -56,14 +56,15 @@ export const botaoBio = (link) => {
 };
 
 // capa: HTML pronto da miniatura (imagem ou ícone), feito por quem chama.
+// Cartão das novidades da home (carrossel, T-36): imagem em cima, tema e data, título.
 export const cartaoNovidade = (item, rota, rotuloSecao, capa = '') => `
   <a class="cartao cartao--novidade cartao--link" href="${escapar(rota)}">
     ${capa}
     <span class="novidade__texto">
-      <strong>${escapar(item.titulo || item.nome)}</strong>
       <span>${escapar(rotuloSecao)} · ${escapar(dataBR(item.analisadoEm || item.data))}</span>
+      <strong>${escapar(item.titulo || item.nome)}</strong>
     </span>
-    <span class="botao-bio__seta" aria-hidden="true">→</span>
+    <span class="novidade__mais" aria-hidden="true">Ler <span class="botao-bio__seta">→</span></span>
   </a>`;
 
 // Cartão das listas: o link fica no título e se estica sobre o cartão inteiro (.cartao__link::after),
