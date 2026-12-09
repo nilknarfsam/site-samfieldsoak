@@ -432,6 +432,7 @@ As duas observações da revisão #39 não eram bloqueantes. A busca foi aprovad
 - **Arquivos:** `js/telas/inicio.js`, `html/inicio.html`, `css/componentes.css`.
 - **Lógica:** números do topo contam até o valor quando aparecem (o leitor de tela lê só o valor final); mosaico de capas com movimento bem lento e botão de pausa; novidades da home em cartões com imagem num carrossel horizontal com `scroll-snap`.
 - **Pronto quando:** movimento pausável, sem rolagem lateral da página em 390 px, carrossel usável por teclado.
+- **Situação:** implementada em 08/12/2026 (branch `feat/t36-home-mais-viva`), código escrito pelo Claude (tarefa pequena, sem delegar). Contagem em `contarAoAparecer()` (`movimento.js`); números já visíveis começam direto. Deriva das capas só em CSS (`--duracao-mosaico`, `--escala-mosaico`), pausa salva em `localStorage` (`samfieldsoak-mosaico-pausado`) e parada em navegador automatizado. Cartões de novidade com imagem 16:10: capa do carrossel, senão a capa do álbum da rota `#/musica/...`, senão o ícone do tema. Em 1280 px os três cabem lado a lado; no celular o carrossel rola e o cartão focado pelo Tab entra inteiro. Testes ✅ em 390/1280 px.
 
 ### Fase 2 · Mais profissional
 

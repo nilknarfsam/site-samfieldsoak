@@ -96,6 +96,7 @@ As capturas ficam em `ferramentas/capturas/` (fora do Git) e no artefato `captur
 
 - **Busca:** local, sem guardar ou enviar termos. Consulta metadados, sem letras nem corpo dos artigos. Reabrir a tela reinicia o campo.
 - **IA sem lábia:** análise mais recente primeiro, datas identificadas, filtros preservados na aba e status como filtro somente quando há variedade. Índice e tempo estimado ajudam na leitura.
+- **Home:** números do topo contam até o valor (o leitor de tela lê só o final); as capas do fundo derivam devagar, com botão de pausa cuja escolha fica só no navegador (localStorage); as 3 novidades mais novas viram cartões com imagem num carrossel com scroll-snap. Com "reduzir movimento", nada se mexe e o botão some.
 - **Menu:** painel recolhido até 991px; navegação aberta a partir de 992px.
 - **Players:** embeds só carregam após clique. Um Suno/Spotify gerenciado por vez; mudar de página encerra a reprodução. Abas externas não são controladas. [Cadastro e limites do piloto](docs/13-player-suno-por-faixa.md).
 - **Letra sincronizada:** álbuns com o campo `tempos` acendem a linha cantada na tela Tocando agora; tempos em `js/dados/tempos/`, gerados no PC com `python ferramentas/tempos-da-letra.py <album> --mp3 <pasta>` (Whisper local, docs/15).
