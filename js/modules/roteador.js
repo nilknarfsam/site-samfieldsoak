@@ -3,6 +3,7 @@ import { telaErro } from './templates.js';
 import { animarTela, prefereMenosMovimento, revelarAoRolar } from './movimento.js';
 import { contarVisita } from './contador.js';
 import { encerrarPlayerAtivo } from './player.js';
+import { iniciarLeitura } from './leitura.js';
 
 const NOME_SITE = 'Franklin Carvalho';
 let rotas = {}, app, navegacaoAtual = 0, primeiraTela = true;
@@ -117,10 +118,16 @@ async function renderizar() {
   contarVisita();
   animarTela(app);
   revelarAoRolar(app);
-  const secaoAncora = ancora && document.getElementById(ancora);
+  const secaoLeitura = iniciarLeitura(app);
+  if (secaoLeitura) {
+    // A troca para as fontes do site pode mudar a altura dos parágrafos anteriores.
+    await document.fonts.ready;
+    if (esta !== navegacaoAtual) return;
+  }
+  const secaoAncora = secaoLeitura || (ancora && document.getElementById(ancora));
   const alvo = secaoAncora || app.querySelector('h1');
   if (alvo) { alvo.setAttribute('tabindex', '-1'); alvo.focus({ preventScroll: true }); } // foco gerenciado para leitor de tela
-  if (secaoAncora && !retorno) secaoAncora.scrollIntoView();
+  if (secaoAncora && !retorno) secaoAncora.scrollIntoView({ behavior: secaoLeitura ? 'instant' : 'auto' });
 }
 
 export function iniciarRoteador(mapa) {
