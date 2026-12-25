@@ -144,7 +144,7 @@ article[data-detalhe] h1 { font-size: var(--texto-h1-detalhe); }
 .cartao__acao { color: var(--cor-secao); font-weight: 700; white-space: nowrap; margin-left: auto; }
 .cartao .botao { align-self: flex-start; margin-top: var(--esp-2); }
 
-.cartao--novidade { border-color: var(--cor-destaque); }
+.home :where(.cartao--novidade, .botao-bio--destaque) { border-color: var(--cor-borda); }
 .cartao__imagem { border-radius: var(--raio-pequeno); aspect-ratio: 4 / 5; object-fit: cover; width: 100%; background: var(--cor-superficie-alta); }
 
 .novidade { margin-bottom: var(--esp-5); }
@@ -584,13 +584,31 @@ article[data-detalhe] h1 { font-size: var(--texto-h1-detalhe); }
 .numero > span { font-size: var(--texto-xs); color: var(--cor-texto-suave); }
 
 .home-bloco { margin-top: var(--esp-6); }
+.home-bloco--faixa {
+  padding: var(--esp-4);
+  background: var(--cor-superficie);
+  border-radius: var(--raio);
+}
+.home-bloco--faixa .cartao { background: var(--cor-fundo); }
+.home-bloco--faixa .faixa-semana { padding: 0; border: none; }
+.home-bloco > .sobretitulo { margin-bottom: var(--esp-3); }
+#lancamento-titulo { color: var(--cor-destaque); }
 
 /* Último lançamento */
-.lancamento { display: grid; gap: var(--esp-4); align-items: center; padding: var(--esp-4); border: 1px solid var(--cor-destaque); border-radius: var(--raio); background: linear-gradient(160deg, var(--cor-superficie), var(--cor-fundo)); }
+.lancamento {
+  display: grid;
+  gap: var(--esp-5);
+  align-items: center;
+  padding: var(--esp-5);
+  border-left: var(--borda-marca-forte) solid var(--cor-destaque);
+  border-radius: var(--raio);
+  background: linear-gradient(160deg, var(--cor-superficie-alta), var(--cor-fundo));
+  box-shadow: var(--sombra);
+}
 @media (min-width: 768px) { .lancamento { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); } }
 .lancamento__capa { display: block; max-width: 13rem; margin-inline: auto; width: 100%; }
 @media (min-width: 768px) { .lancamento__capa { max-width: 20rem; } }
-.lancamento__titulo { font-family: var(--fonte-titulo); font-weight: 700; text-transform: uppercase; font-size: var(--texto-h2); line-height: var(--altura-linha-titulo); margin-bottom: var(--esp-2); }
+.lancamento__titulo { font-family: var(--fonte-titulo); font-weight: 700; text-transform: uppercase; font-size: var(--texto-h1-detalhe); overflow-wrap: anywhere; line-height: var(--altura-linha-titulo); margin-bottom: var(--esp-2); }
 .lancamento .player { margin-top: var(--esp-3); }
 
 /* Atalhos da bio, compactos */

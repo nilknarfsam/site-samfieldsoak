@@ -4,6 +4,8 @@ Site pessoal de Franklin Carvalho: fé, música criada com IA e tecnologia expli
 
 HTML, CSS e JavaScript com ES Modules, sem framework ou etapa de build para executar o site. As telas usam rotas por hash; páginas estáticas próprias fornecem metadados de compartilhamento.
 
+Na página inicial, o último lançamento fica em destaque. As primeiras versões e as novidades aparecem em faixas alternadas com os atalhos e as demais seções.
+
 ## Começar
 
 Leia [AGENTS.md](AGENTS.md) e [CLAUDE.md](CLAUDE.md) antes de alterar o projeto. Para publicar conteúdo, siga [docs/12](docs/12-metodo-de-publicacao-com-ia.md). Para mudar funções ou apresentação, consulte o [plano de melhorias](docs/09-plano-de-melhorias.md).
