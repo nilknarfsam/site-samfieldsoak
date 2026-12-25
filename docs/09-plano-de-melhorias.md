@@ -86,7 +86,7 @@ Não faça merge. Me mostre o que mudou e as rotas para eu conferir.
 | 36 | Home mais viva | — | médio | feito em 09/12/2026 (#56) |
 | 37 | Hierarquia visual da home | — | pequeno | feito em 24/12/2026 [#57](https://github.com/nilknarfsam/site-samfieldsoak/pull/57) |
 | 38 | Leitura dos artigos | — | médio | feito em 24/12/2026 [#59](https://github.com/nilknarfsam/site-samfieldsoak/pull/59) |
-| 39 | Carregamento elegante | — | médio | em revisão na branch `feat/t39-carregamento` |
+| 39 | Carregamento elegante | — | médio | em PR [#60](https://github.com/nilknarfsam/site-samfieldsoak/pull/60) |
 | 40 | Instalar no celular | — | grande | pendente, ícones sujeitos à aprovação |
 | 41 | Página Projetos | — | médio | pendente, texto sujeito à aprovação |
 | 42 | Desempenho | — | médio | pendente |
