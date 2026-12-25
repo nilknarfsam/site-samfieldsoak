@@ -126,6 +126,9 @@
   --deslocamento-entrada: 8px;
   --deslocamento-revelar: 24px;   /* T-34: blocos que aparecem ao rolar */
   --duracao-revelar: 480ms;
+  --duracao-esqueleto: 1200ms;
+  --largura-esqueleto-titulo: 60%;
+  --largura-esqueleto-linha: 85%;
   --duracao-contagem: 900ms;      /* T-36: números do topo contando até o valor */
   --duracao-mosaico: 40s;         /* T-36: deriva lenta das capas no topo da home */
   --escala-toque: 0.97;
