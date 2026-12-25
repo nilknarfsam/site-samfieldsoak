@@ -97,6 +97,7 @@ As capturas ficam em `ferramentas/capturas/` (fora do Git) e no artefato `captur
 
 ## Comportamentos e privacidade
 
+- **Navegação:** após 150 ms de espera pelo HTML, aparece uma prévia de carregamento. Se a solicitação falhar, “Tentar de novo” repete o pedido na mesma página, sem acrescentar uma entrada ao histórico.
 - **Busca:** local, sem guardar ou enviar termos. Consulta metadados, sem letras nem corpo dos artigos. Reabrir a tela reinicia o campo.
 - **IA sem lábia:** análise mais recente primeiro, datas identificadas, filtros preservados na aba e status como filtro somente quando há variedade. Índice e tempo estimado ajudam na leitura.
 - **Home:** números do topo contam até o valor (o leitor de tela lê só o final); as capas do fundo derivam devagar, com botão de pausa cuja escolha fica só no navegador (localStorage); as 3 novidades mais novas viram cartões com imagem num carrossel com scroll-snap. Com "reduzir movimento", nada se mexe e o botão some.

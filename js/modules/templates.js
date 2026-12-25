@@ -28,12 +28,25 @@ export const linkExterno = (url, rotulo, classe = '') =>
 export const botaoCompartilhar = () => `<p class="compartilhar"><button class="botao botao--contorno" type="button" data-acao="compartilhar">
   ${icone('compartilhar')} <span data-rotulo aria-live="polite">Compartilhar</span></button></p>`;
 
-export function telaErro(titulo, mensagem) {
-  return `<section class="container--texto">
+export function telaCarregando(titulo) {
+  return `<section class="carregamento">
+    <h1 class="sobretitulo">Carregando · ${escapar(titulo)}</h1>
+    <div class="esqueleto" aria-hidden="true">
+      <div class="esqueleto__titulo"></div>
+      <div class="esqueleto__linha"></div>
+      <div class="esqueleto__grade"><span></span><span></span><span></span></div>
+    </div>
+  </section>`;
+}
+
+export function telaErro(titulo, mensagem, inicio) {
+  return `<section class="container--texto erro-navegacao">
     <h1>${escapar(titulo)}</h1>
     <p class="lead">${escapar(mensagem)}</p>
-    <p><button class="botao" type="button" data-acao="recarregar-view">Tentar de novo</button>
-    <a class="botao botao--contorno" href="#/inicio">Ir para o início</a></p>
+    <div class="erro-navegacao__acoes">
+      <button class="botao" type="button" data-acao="recarregar-view">Tentar de novo</button>
+      ${inicio ? '' : '<a class="botao botao--contorno" href="#/inicio">Ir para o início</a>'}
+    </div>
   </section>`;
 }
 

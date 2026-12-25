@@ -84,9 +84,9 @@ Não faça merge. Me mostre o que mudou e as rotas para eu conferir.
 | 34 | Revelar seções ao rolar | — | pequeno | feito em 03/12/2026 (#54) |
 | 35 | Transição da capa de álbum | — | médio | feito em 04/12/2026 (#55) |
 | 36 | Home mais viva | — | médio | feito em 09/12/2026 (#56) |
-| 37 | Hierarquia visual da home | — | pequeno | em PR [#57](https://github.com/nilknarfsam/site-samfieldsoak/pull/57) |
-| 38 | Leitura dos artigos | — | médio | pendente |
-| 39 | Carregamento elegante | — | médio | pendente |
+| 37 | Hierarquia visual da home | — | pequeno | feito em 24/12/2026 [#57](https://github.com/nilknarfsam/site-samfieldsoak/pull/57) |
+| 38 | Leitura dos artigos | — | médio | feito em 24/12/2026 [#59](https://github.com/nilknarfsam/site-samfieldsoak/pull/59) |
+| 39 | Carregamento elegante | — | médio | em revisão na branch `feat/t39-carregamento` |
 | 40 | Instalar no celular | — | grande | pendente, ícones sujeitos à aprovação |
 | 41 | Página Projetos | — | médio | pendente, texto sujeito à aprovação |
 | 42 | Desempenho | — | médio | pendente |
@@ -449,7 +449,7 @@ As duas observações da revisão #39 não eram bloqueantes. A busca foi aprovad
 - Um destaque forte (último lançamento); demais blocos em superfícies mais limpas, laranja só como acento; fundo das seções alternado para dar ritmo. Tokens só em `css/variaveis.css`.
 
 #### T-38 · Leitura dos artigos
-- **Situação:** em PR [#59](https://github.com/nilknarfsam/site-samfieldsoak/pull/59). O botão Link copia um endereço de seção com `?secao=`. Compartilhar mantém a página permanente do artigo.
+- **Situação:** feita em 24/12/2026 no PR [#59](https://github.com/nilknarfsam/site-samfieldsoak/pull/59). O botão Link copia um endereço de seção com `?secao=`. Compartilhar mantém a página permanente do artigo.
 - Barra fina de progresso de leitura no topo, medida de texto confortável e botão para copiar o link de cada seção (Novidades, IA sem lábia, Palavra). O link copiado não altera o hash usado pelo roteador.
 
 #### T-39 · Carregamento elegante

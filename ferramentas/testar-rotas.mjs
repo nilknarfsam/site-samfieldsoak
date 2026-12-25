@@ -624,6 +624,101 @@ function acompanharNavegacao(pagina, registrarErro) {
   };
 }
 
+// Controla a resposta sem depender de lentidão real da rede.
+async function conferirCarregamento(pagina, largura) {
+  pagina.setDefaultTimeout(5000);
+  const erros = [];
+  pagina.on('pageerror', (erro) => erros.push(erro.message));
+  await pagina.route('https://gc.zgo.at/count.js', (r) => r.fulfill({ body: '' }));
+  await pagina.emulateMedia({ reducedMotion: 'reduce' });
+  await pagina.addInitScript(() => {
+    const buscar = window.fetch.bind(window);
+    window.tentativas = 0;
+    window.esperas = [];
+    window.fetch = async (caminho, opcoes) => {
+      if (caminho === 'html/novidades-lista.html' && ++window.tentativas === 1) {
+        window.inicioPedido = performance.now();
+        await new Promise((resolver) => { window.liberarLista = resolver; });
+        return new Response('', { status: 503 });
+      }
+      if (caminho === 'html/musica-detalhe.html') {
+        await new Promise((resolver) => { window.liberarAlbum = resolver; });
+      }
+      if (caminho === 'html/sobre.html') {
+        await new Promise((resolver) => { window.liberarSobre = resolver; });
+      }
+      if (caminho === 'html/busca.html') {
+        Object.defineProperty(navigator, 'onLine', { value: false });
+        throw new TypeError('Sem rede');
+      }
+      return buscar(caminho, opcoes);
+    };
+    new MutationObserver((alteracoes) => {
+      for (const mudanca of alteracoes) {
+        for (const no of mudanca.addedNodes) {
+          if (no.matches?.('.carregamento')) window.esperas.push(performance.now() - window.inicioPedido);
+        }
+      }
+    }).observe(document, { childList: true, subtree: true });
+  });
+  const endereco = BASE + '/#/novidades';
+  await pagina.goto(endereco);
+  const espera = pagina.locator('.esqueleto');
+  await espera.waitFor();
+  assert.ok(await pagina.evaluate(() => window.esperas[0] >= 145), 'esqueleto apareceu cedo demais');
+  assert.equal(await espera.evaluate((el) => getComputedStyle(el).animationName), 'none');
+  assert.equal(await pagina.locator('#app').getAttribute('aria-busy'), 'true');
+  assert.match(await pagina.locator('[data-estado-navegacao]').textContent(), /Novidades/);
+  if (CAPTURAS) await pagina.screenshot({ path: join(RAIZ, 'ferramentas/capturas', `${largura}-carregamento.png`) });
+  await pagina.evaluate(() => window.liberarLista());
+  const tentar = pagina.getByRole('button', { name: 'Tentar de novo' });
+  await tentar.waitFor();
+  assert.ok(await pagina.locator('h1').evaluate((h) => h === document.activeElement));
+  assert.equal(await pagina.locator('#app').getAttribute('aria-busy'), null);
+  assert.equal(await pagina.locator('[data-estado-navegacao]').textContent(), '');
+  assert.ok(await pagina.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
+  if (CAPTURAS) await pagina.screenshot({ path: join(RAIZ, 'ferramentas/capturas', `${largura}-erro-navegacao.png`) });
+  const historico = await pagina.evaluate(() => history.length);
+  await tentar.press('Enter');
+  await pagina.waitForSelector('[data-lista] li');
+  assert.equal(await pagina.evaluate(() => window.tentativas), 2);
+  assert.equal(await pagina.evaluate(() => history.length), historico);
+  assert.equal(pagina.url(), endereco);
+
+  // A resposta antiga não pode substituir a lista já carregada em cache.
+  await pagina.goto(BASE + '/#/sobre');
+  await espera.waitFor();
+  const antes = await pagina.evaluate(() => window.esperas.length);
+  await pagina.goto(endereco);
+  await pagina.waitForSelector('[data-lista] li');
+  await pagina.evaluate(() => window.liberarSobre());
+  await pagina.waitForTimeout(250);
+  assert.equal(await pagina.evaluate(() => window.esperas.length), antes, 'esqueleto piscou em rota em cache');
+  assert.ok(await pagina.locator('[data-lista] li').count());
+
+  // A demora pode retirar a capa da tela, mas a volta deve manter a posição do cartão.
+  await pagina.emulateMedia({ reducedMotion: 'no-preference' });
+  await pagina.goto(BASE + '/#/musica/discografia');
+  const cartao = pagina.locator('#discografia .cartao-album').last();
+  await cartao.waitFor();
+  await pagina.evaluate(() => document.fonts.ready);
+  await cartao.evaluate((el) => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
+  const posicao = await pagina.evaluate(() => scrollY);
+  assert.ok(posicao > 0);
+  await cartao.press('Enter');
+  await espera.waitFor();
+  await pagina.evaluate(() => window.liberarAlbum());
+  await pagina.waitForSelector('.album-topo__capa');
+  await pagina.goBack();
+  await cartao.waitFor();
+  await pagina.waitForFunction((y) => Math.abs(scrollY - y) <= 2, posicao);
+
+  await pagina.goto(BASE + '/#/busca');
+  await tentar.waitFor();
+  assert.match(await pagina.locator('.erro-navegacao .lead').textContent(), /sem conexão/);
+  assert.deepEqual(erros, []);
+}
+
 async function conferirTransicaoDeCapa(pagina, largura) {
   const erros = [];
   pagina.on('pageerror', (erro) => erros.push(erro.message));
@@ -679,6 +774,10 @@ const falhas = [];
 if (CAPTURAS) await mkdir(join(RAIZ, 'ferramentas/capturas'), { recursive: true });
 
 for (const largura of LARGURAS) {
+  const carregamento = await navegador.newPage({ viewport: { width: largura, height: 900 } });
+  try { await conferirCarregamento(carregamento, largura); }
+  catch (e) { falhas.push(`${largura}px carregamento: ${e.message}`); }
+  finally { await carregamento.close(); }
   const pagina = await navegador.newPage({ viewport: { width: largura, height: 900 } });
   await pagina.route('https://gc.zgo.at/count.js', (r) => r.fulfill({ contentType: 'text/javascript', body: '' }));
   try { await conferirTransicaoDeCapa(pagina, largura); }

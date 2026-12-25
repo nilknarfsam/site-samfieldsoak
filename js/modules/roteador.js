@@ -1,11 +1,12 @@
 import { marcarMenuAtivo, fecharMenu } from './menu.js';
-import { telaErro } from './templates.js';
+import { telaCarregando, telaErro } from './templates.js';
 import { animarTela, prefereMenosMovimento, revelarAoRolar } from './movimento.js';
 import { contarVisita } from './contador.js';
 import { encerrarPlayerAtivo } from './player.js';
 import { iniciarLeitura } from './leitura.js';
 
 const NOME_SITE = 'Franklin Carvalho';
+const ESPERA_ESQUELETO = 150;
 let rotas = {}, app, navegacaoAtual = 0, primeiraTela = true;
 let hashRenderizado, cartaoClicado, retornoCapa, transicaoAtiva;
 const cache = new Map();
@@ -51,22 +52,50 @@ async function renderizar() {
   const esta = ++navegacaoAtual;                 // descarta resposta atrasada (condição de corrida)
   const hash = location.hash;
   const clique = cartaoClicado;
+  // Guardar a posição antes que uma espera longa retire o cartão da tela.
+  const ida = clique?.destino === hash && app.contains(clique.cartao) ? clique : null;
   cartaoClicado = null;
   transicaoAtiva?.skipTransition();
   app.querySelector(`.${CAPA_EM_TRANSICAO}`)?.classList.remove(CAPA_EM_TRANSICAO);
   app.setAttribute('aria-busy', 'true');
+  const estado = document.querySelector('[data-estado-navegacao]');
+  const mostrarEspera = () => {
+    if (esta !== navegacaoAtual) return;
+    encerrarPlayerAtivo();
+    app.innerHTML = telaCarregando(rota.titulo);
+    iniciarLeitura(app); // Retira a barra do artigo anterior durante a espera.
+    estado.textContent = 'Carregando ' + rota.titulo;
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  };
+  let espera;
+  if (!cache.has(alvoRota.view)) {
+    if (app.querySelector('.carregamento')) mostrarEspera();
+    else espera = setTimeout(mostrarEspera, ESPERA_ESQUELETO);
+  }
   let html, titulo = rota.titulo, ok = true;
-  try { html = await carregarView(alvoRota.view); }
-  catch (erro) { console.error('[roteador]', erro); ok = false; titulo = 'Página indisponível'; html = telaErro(titulo, navigator.onLine ? 'Conteúdo não encontrado.' : 'Você parece estar sem conexão.'); }
+  try {
+    html = await carregarView(alvoRota.view);
+  } catch (erro) {
+    if (esta !== navegacaoAtual) return;
+    console.error('[roteador]', erro);
+    ok = false;
+    titulo = 'Não foi possível abrir esta página';
+    const mensagem = navigator.onLine
+      ? 'Tente de novo em alguns instantes.'
+      : 'Você parece estar sem conexão. Reconecte-se à internet e tente de novo.';
+    html = telaErro(titulo, mensagem, nome === 'inicio');
+  } finally {
+    clearTimeout(espera);
+  }
   if (esta !== navegacaoAtual) return;
+  estado.textContent = '';
 
   const transicaoNativa = document.startViewTransition && !primeiraTela;
   const animarCapa = transicaoNativa && ok && !prefereMenosMovimento();
-  const ida = clique?.destino === hash && app.contains(clique.cartao) ? clique : null;
   const volta = retornoCapa && retornoCapa.destino === hashRenderizado &&
     (hash === retornoCapa.origem || (nome === 'musica' && !segundo && retornoCapa.veioDoCatalogo));
   const retorno = animarCapa && volta ? retornoCapa : null;
-  const capaAnterior = animarCapa && (ida ? ida.cartao.querySelector(CAPA_CARTAO) : retorno && app.querySelector(CAPA_DETALHE));
+  const capaAnterior = animarCapa && (ida ? ida.cartao.isConnected && ida.cartao.querySelector(CAPA_CARTAO) : retorno && app.querySelector(CAPA_DETALHE));
   let capaNova;
 
   const trocarConteudo = () => {
@@ -80,7 +109,8 @@ async function renderizar() {
     if (ok && alvoRota.iniciar) {
       try { titulo = alvoRota.iniciar(app, segundo) || titulo; } catch (e) { console.error('[roteador]', e); }
     }
-    if (capaAnterior && ida) capaNova = app.querySelector(CAPA_DETALHE);
+    const detalhe = ida && ok && app.querySelector(CAPA_DETALHE);
+    if (capaAnterior && detalhe) capaNova = detalhe;
     if (retorno) {
       const cartao = [...app.querySelectorAll('.cartao-album')].find((item) => item.hash === retorno.destino);
       // O cartão já estava visível na ida. Na volta, entra direto no quadro da transição.
@@ -88,7 +118,7 @@ async function renderizar() {
       if (capaAnterior) capaNova = cartao?.querySelector(CAPA_CARTAO);
     }
     capaNova?.classList.add(CAPA_EM_TRANSICAO);
-    retornoCapa = ida && capaNova ? {
+    retornoCapa = detalhe ? {
       origem: ida.origem, destino: ida.destino, rolagem: ida.rolagem, veioDoCatalogo: ida.veioDoCatalogo,
     } : null;
     hashRenderizado = hash;
@@ -142,7 +172,8 @@ export function iniciarRoteador(mapa) {
   if (document.readyState === 'loading') window.addEventListener('DOMContentLoaded', renderizar);
   else renderizar();
   app.addEventListener('click', (e) => {
-    if (e.target.closest('[data-acao="recarregar-view"]')) renderizar();
-    else guardarCartao(e);
+    if (e.target.closest('[data-acao="recarregar-view"]')) {
+      if (!app.hasAttribute('aria-busy')) renderizar();
+    } else guardarCartao(e);
   });
 }
