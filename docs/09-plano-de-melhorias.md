@@ -84,7 +84,7 @@ Não faça merge. Me mostre o que mudou e as rotas para eu conferir.
 | 34 | Revelar seções ao rolar | — | pequeno | feito em 03/12/2026 (#54) |
 | 35 | Transição da capa de álbum | — | médio | feito em 04/12/2026 (#55) |
 | 36 | Home mais viva | — | médio | feito em 09/12/2026 (#56) |
-| 37 | Hierarquia visual da home | — | pequeno | em revisão na branch `feat/t37-hierarquia-home` |
+| 37 | Hierarquia visual da home | — | pequeno | em PR [#57](https://github.com/nilknarfsam/site-samfieldsoak/pull/57) |
 | 38 | Leitura dos artigos | — | médio | pendente |
 | 39 | Carregamento elegante | — | médio | pendente |
 | 40 | Instalar no celular | — | grande | pendente, ícones sujeitos à aprovação |
