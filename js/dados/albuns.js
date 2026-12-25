@@ -23,12 +23,12 @@ export const series = {
     titulo: 'Tratado de Romanos',
     resumo: 'A carta aos Romanos inteira em quatro volumes, um por ato, cantada na tradução Almeida (domínio público).',
     planejado: 'Quatro volumes e 34 faixas. Cada volume termina onde o próprio texto fecha um ato: 4.25, 8.39, 11.36 e 16.25-27, que reencontra as palavras do começo da carta (1.1-5).',
-    aCaminho: 'Vol. IV (Romanos 12–16) está a caminho.',
+    aCaminho: 'O Vol. IV, “A Noite É Passada” (Romanos 12–16), já foi enviado às plataformas e está a caminho.',
   },
   salmos: {
     titulo: 'A série dos Salmos',
     resumo: 'O livro dos Salmos cantado em ordem, doze salmos por álbum.',
-    planejado: 'Já lançados: álbuns 1 a 4 (Salmos 1–48) e 7 a 9 (Salmos 73–108).',
+    planejado: 'Já lançados: álbuns 1 a 5 (Salmos 1–60) e 7 a 9 (Salmos 73–108).',
   },
 };
 
@@ -56,12 +56,40 @@ export const singles = [
 
 export const albuns = [
   {
+    slug: 'o-coracao-purificado', serie: 'salmos', volume: '5', subtitulo: 'Série dos Salmos, Álbum 5',
+    titulo: 'O Coração Purificado', base: 'Salmos 49–60', estilo: '', faixas: 12,
+    lancamento: '2026-12-24', spotifyId: '5biy6PYll26Aq5W8oqEVfh',
+    capa: 'imagens/albuns/o-coracao-purificado', destaque: true,
+    letras: 'o-coracao-purificado', notaLetras: 'Letras minhas, escritas a partir dos Salmos 49 a 60, com ajuda de IA e revisadas por mim.',
+    frase: 'Cria dentro de mim um novo coração.',
+    resumo: 'Dos Salmos 49 a 60, doze faixas criadas com IA sobre arrependimento, misericórdia e refúgio em Deus.',
+    faixasLista: [
+      { titulo: 'A Riqueza Ilusória', texto: 'Salmo 49' },
+      { titulo: 'O Deus que Julga', texto: 'Salmo 50' },
+      { titulo: 'Misericórdia', texto: 'Salmo 51' },
+      { titulo: 'O Fim do Enganador', texto: 'Salmo 52' },
+      { titulo: 'A Loucura Humana', texto: 'Salmo 53' },
+      { titulo: 'Meu Ajudador', texto: 'Salmo 54' },
+      { titulo: 'Traição e Angústia', texto: 'Salmo 55' },
+      { titulo: 'Confiança em Meio ao Medo', texto: 'Salmo 56' },
+      { titulo: 'Refúgio nas Asas de Deus', texto: 'Salmo 57' },
+      { titulo: 'Justiça Divina', texto: 'Salmo 58' },
+      { titulo: 'Livramento e Fortaleza', texto: 'Salmo 59' },
+      { titulo: 'A Bandeira da Restauração', texto: 'Salmo 60' },
+    ],
+    notas: [
+      { titulo: 'A capa', texto: 'Criei a imagem com IA a partir da faixa “Misericórdia” (Salmo 51), que pede para a alma ser lavada e ficar como a neve: um homem ajoelhado na água, com a roupa ficando branca.' },
+      { titulo: 'Uma masterização nova', texto: 'Este é o primeiro álbum que masterizei com um programa próprio, montado com ajuda de IA e usando o Reaper. Procurei um som limpo e equilibrado, com graves fortes.' },
+    ],
+  },
+  {
     slug: 'nao-falhou-a-palavra',
     serie: 'tratado-de-romanos', volume: 'III',
     titulo: 'Não Falhou a Palavra', subtitulo: 'Tratado de Romanos, Vol. III',
     base: 'Romanos 9–11', estilo: 'Rock e metal alternativo', faixas: 9,
     lancamento: '2026-11-18', spotifyId: '7uzHbg3Z6N5Y2koxOpB3B5',
-    capa: 'imagens/albuns/tratado-de-romanos-vol-3', destaque: true,
+    capa: 'imagens/albuns/tratado-de-romanos-vol-3',
+    letras: 'nao-falhou-a-palavra', notaLetras: 'Letras baseadas na tradução Almeida, em domínio público.',
     frase: 'A palavra de Deus falhou?',
     resumo: 'De “Grande Tristeza” a “Ó Profundidade”, nove faixas sobre a fidelidade de Deus em Romanos 9 a 11.',
     faixasLista: [
@@ -161,7 +189,24 @@ export const albuns = [
       { titulo: 'O Único e Suficiente' },
     ],
   },
-  { slug: 'a-forca-da-promessa', serie: 'salmos', volume: '3', subtitulo: 'Série dos Salmos, Álbum 3', titulo: 'A Força da Promessa', base: 'Salmos 25–36', estilo: '', faixas: 12, lancamento: '2026-08-16', spotifyId: '3j3YEwJq94gmhfdc8oUoAn', capa: 'imagens/albuns/a-forca-da-promessa' },
+  {
+    slug: 'a-forca-da-promessa', serie: 'salmos', volume: '3', subtitulo: 'Série dos Salmos, Álbum 3', titulo: 'A Força da Promessa', base: 'Salmos 25–36', estilo: '', faixas: 12, lancamento: '2026-08-16', spotifyId: '3j3YEwJq94gmhfdc8oUoAn', capa: 'imagens/albuns/a-forca-da-promessa',
+    letras: 'a-forca-da-promessa', notaLetras: 'Letras minhas, escritas a partir dos Salmos 25 a 36, com ajuda de IA e revisadas por mim.',
+    faixasLista: [
+      { titulo: 'Guia os Meus Passos', texto: 'Salmo 25' },
+      { titulo: 'Pura Intenção', texto: 'Salmo 26' },
+      { titulo: 'Sem Medo do Escuro', texto: 'Salmo 27' },
+      { titulo: 'Ouve o Meu Clamor', texto: 'Salmo 28' },
+      { titulo: 'A Voz do Trovão', texto: 'Salmo 29' },
+      { titulo: 'Choro de Noite, Alegria de Manhã', texto: 'Salmo 30' },
+      { titulo: 'Meu Refúgio Secreto', texto: 'Salmo 31' },
+      { titulo: 'Peso Aliviado', texto: 'Salmo 32' },
+      { titulo: 'Novo Cântico', texto: 'Salmo 33' },
+      { titulo: 'Prova e Vê', texto: 'Salmo 34' },
+      { titulo: 'Minha Causa é Sua', texto: 'Salmo 35' },
+      { titulo: 'Fonte de Vida', texto: 'Salmo 36' },
+    ],
+  },
   {
     slug: 'refugio-inabalavel', serie: 'salmos', volume: '2', subtitulo: 'Série dos Salmos, Álbum 2', titulo: 'Refúgio Inabalável', base: 'Salmos 13–24', estilo: '', faixas: 12, lancamento: '2026-08-09', spotifyId: '5VoZbzP2XHzGKJI7tA9AqL', capa: 'imagens/albuns/refugio-inabalavel',
     letras: 'refugio-inabalavel', notaLetras: 'Letras minhas, escritas a partir dos Salmos 13 a 24, com ajuda de IA e revisadas por mim.',
@@ -294,7 +339,7 @@ export function salmosCobertos() {
 
 // Transparência: como as músicas são feitas (texto do Franklin, em primeira pessoa).
 export const comoFaco = {
-  selo: 'Minhas músicas são criadas com IA. Eu escolho o texto bíblico e escrevo as letras com ajuda de IA, revisando cada verso para ficar fiel à Bíblia e teologicamente correto. As vozes e os instrumentos são gerados no Suno, e a masterização é automática, no LANDR.',
+  selo: 'Minhas músicas são criadas com IA. Eu escolho o texto bíblico e escrevo as letras com ajuda de IA, revisando cada verso para ficar fiel à Bíblia e teologicamente correto. As vozes e os instrumentos são gerados no Suno, e a masterização é automática: no LANDR até o Vol. III do Tratado de Romanos e, a partir de “O Coração Purificado”, em um programa próprio que usa o Reaper.',
   seloCurto: 'Música criada com IA',
   passos: [
     { titulo: 'O texto', texto: 'Escolho o trecho da Bíblia e estudo o que ele diz antes de qualquer coisa.' },
@@ -302,7 +347,7 @@ export const comoFaco = {
     { titulo: 'O estilo', texto: 'Defino o som de cada álbum (rock, metal, folk) e o clima de cada faixa.' },
     { titulo: 'A geração', texto: 'As vozes e os instrumentos são gerados por IA no Suno. Não há banda nem cantor gravando.' },
     { titulo: 'A escolha', texto: 'Ouço as versões geradas e escolho a melhor. O que não ficou bom, eu refaço.' },
-    { titulo: 'A masterização', texto: 'Automática, no LANDR. Não é masterização de estúdio: é um ajuste final automático do som.' },
+    { titulo: 'A masterização', texto: 'Automática: no LANDR até o Vol. III do Tratado de Romanos e, a partir de “O Coração Purificado”, em um programa próprio que usa o Reaper. Não é masterização de estúdio: é um ajuste final automático do som.' },
     { titulo: 'O lançamento', texto: 'Distribuo pelo DistroKid para o Spotify, o YouTube Music e as outras plataformas.' },
   ],
 };

@@ -530,6 +530,14 @@ const lista = [
     ],
     conferidoEm: '2026-12-24',
   },
+  {
+    slug: 'o-coracao-purificado',
+    data: '2026-12-24',
+    tema: 'musica',
+    titulo: 'O Coração Purificado já está no Spotify',
+    resumo: 'O Álbum 5 da série dos Salmos, criado com IA, traz doze faixas dos Salmos 49 a 60. Ouça e acompanhe as letras.',
+    rota: '#/musica/o-coracao-purificado',
+  },
 ];
 
 // Mais nova primeiro; no mesmo dia, a que foi acrescentada por último vem antes.
