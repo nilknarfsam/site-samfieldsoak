@@ -78,9 +78,18 @@ Não faça merge. Me mostre o que mudou e as rotas para eu conferir.
 | 28 | Primeiras versões com player próprio (piloto Trono de Fogo) | — | grande | feito 2026-11-21; merge do PR [#45](https://github.com/nilknarfsam/site-samfieldsoak/pull/45) pelo Franklin |
 | 29 | Métricas de escuta, Minha playlist, abas da Música e faixa da semana | — | grande | feito 2026-11-21; merge do PR [#46](https://github.com/nilknarfsam/site-samfieldsoak/pull/46) pelo Franklin |
 | 30 | Página Ouvir e tela "Tocando agora" | — | grande | feito 2026-11-21; merge do PR [#48](https://github.com/nilknarfsam/site-samfieldsoak/pull/48) pelo Franklin |
-| 31 | Letra sincronizada na tela "Tocando agora" (piloto Trono de Fogo) | — | médio | em PR (22/11/2026) |
-| 32 | Pacote de manutenção (aviso de escopo, rotaNovidade na busca, anúncio da busca, filtros vazios) | — | pequeno/médio | pendente: próxima, escolhida pelo Franklin em 22/11/2026 |
-| 33 | Layout da página Sentinela | — | pequeno | em PR [#51](https://github.com/nilknarfsam/site-samfieldsoak/pull/51) |
+| 31 | Letra sincronizada na tela "Tocando agora" (piloto Trono de Fogo) | — | médio | feito em 23/11/2026 (#49) |
+| 32 | Pacote de manutenção (aviso de escopo, rotaNovidade na busca, anúncio da busca, filtros vazios) | — | pequeno/médio | feito em 03/12/2026 (#53) |
+| 33 | Layout da página Sentinela | — | pequeno | feito em 02/12/2026 [#51](https://github.com/nilknarfsam/site-samfieldsoak/pull/51) |
+| 34 | Revelar seções ao rolar | — | pequeno | feito em 03/12/2026 (#54) |
+| 35 | Transição da capa de álbum | — | médio | feito em 04/12/2026 (#55) |
+| 36 | Home mais viva | — | médio | feito em 09/12/2026 (#56) |
+| 37 | Hierarquia visual da home | — | pequeno | em PR [#57](https://github.com/nilknarfsam/site-samfieldsoak/pull/57) |
+| 38 | Leitura dos artigos | — | médio | pendente |
+| 39 | Carregamento elegante | — | médio | pendente |
+| 40 | Instalar no celular | — | grande | pendente, ícones sujeitos à aprovação |
+| 41 | Página Projetos | — | médio | pendente, texto sujeito à aprovação |
+| 42 | Desempenho | — | médio | pendente |
 
 As tarefas iniciais e fases visuais foram incorporadas nas rodadas anteriores. A tabela acima representa a situação atual; os itens e auditorias abaixo preservam a especificação e o histórico. Uma tarefa por PR, com escopo aprovado antes de alterar Produto.
 
