@@ -2,6 +2,7 @@
 
 | Data | Seção | Página / mudança | Rota | Situação |
 |---|---|---|---|---|
+| 2026-12-24 | Música / Novidades | O Coração Purificado (Série dos Salmos, Álbum 5) em destaque, com capa, 12 faixas e letras; letras de A Força da Promessa (Álbum 3) e do Tratado de Romanos, Vol. III; aviso do Vol. IV; texto da masterização (LANDR até o Vol. III, depois programa próprio com o Reaper) | `#/musica/o-coracao-purificado`, `#/musica/a-forca-da-promessa`, `#/musica/nao-falhou-a-palavra`, `#/musica/como-eu-faco` | Em revisão. Letras não comparadas com o áudio. Aguarda aprovação e publicação. |
 | 2026-12-24 | Novidades | ARTEMIS e Flutter, primeiras versões e guia de busca | `#/novidades/artemis-android-flutter`, `#/ouvir`, `#/novidades/buscar-no-site` | Em revisão no [PR #58](https://github.com/nilknarfsam/site-samfieldsoak/pull/58). Aguarda aprovação e publicação. |
 | 2026-12-02 | Produto / Sentinela | Página e área de download do programa gratuito Sentinela (Windows Defender), duas capturas reais em WebP e atalho no cartão Tecnologia da home | `#/sentinela`, `#/inicio` | branch `feat/pagina-sentinela`; conferências executadas; aguarda revisão do Claude e merge do Franklin. |
 | 2026-11-22 | Ouvir | Letra sincronizada na tela Tocando agora (T-31): linha cantada acesa, rolagem sozinha, tocar numa linha pula para ela; piloto Trono de Fogo com tempos do Whisper | `#/ouvir/trono-de-fogo` | branch `feat/t31-letra-sincronizada`; dados e 52 rotas em 390/1280px conferidos pelo Claude. Aguarda o aceite do sincronismo e o merge do Franklin. |
