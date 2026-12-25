@@ -374,6 +374,84 @@ async function conferirApresentacaoIa(pagina) {
 }
 
 // T-26: atalhos por teclado preservam a rota e levam o foco para seções reais.
+async function conferirLinkSecao(pagina, navegar) {
+  const original = pagina.url();
+  await pagina.evaluate(() => history.replaceState(null, '', '/?utm_source=teste&ref=123' + location.hash));
+  const entrada = pagina.url();
+  const historico = await pagina.evaluate(() => history.length);
+  const botao = pagina.locator('.link-secao').nth(1);
+  await botao.waitFor({ timeout: 3000 });
+  const nome = await botao.getAttribute('aria-label');
+  assert.match(nome, /^Copiar link da seção .+/);
+  const caixa = await botao.boundingBox();
+  assert.ok(caixa.width >= 44 && caixa.height >= 44);
+  const simularCopia = () => {
+    Object.defineProperty(navigator, 'clipboard', { configurable: true, value: {
+      writeText: async (texto) => { window.__linkSecao = texto; },
+    } });
+    Object.defineProperty(navigator, 'share', { configurable: true, value: undefined });
+  };
+  await pagina.evaluate(simularCopia);
+  await pagina.addInitScript(simularCopia);
+  await botao.press('Enter');
+  await pagina.waitForFunction(() => window.__linkSecao, null, { timeout: 3000 });
+  const url = await pagina.evaluate(() => window.__linkSecao);
+  assert.ok(url.startsWith(original + '?secao='));
+  assert.equal(pagina.url(), entrada);
+  assert.equal(await pagina.evaluate(() => history.length), historico);
+  assert.equal(await pagina.locator('.aviso-leitura').textContent(), 'Link da seção copiado');
+  await pagina.addInitScript(() => {
+    if (!location.hash.startsWith('#/ia-sem-labia/')) return;
+    document.addEventListener('DOMContentLoaded', () => {
+      const player = document.createElement('div');
+      player.className = 'tocador';
+      player.style.height = '100px';
+      document.body.append(player);
+    });
+  });
+  await navegar(() => pagina.goto(url));
+  await pagina.waitForFunction((rotulo) =>
+    document.activeElement.querySelector('.link-secao')?.getAttribute('aria-label') === rotulo &&
+    document.activeElement.matches('.titulo-leitura'), nome, { timeout: 4000 });
+  await pagina.evaluate(() => document.fonts.ready);
+  assert.ok(await pagina.evaluate(() =>
+    document.activeElement.getBoundingClientRect().top >= document.querySelector('.topo').getBoundingClientRect().bottom));
+  if (CAPTURAS && !original.includes('/ia-sem-labia/')) {
+    const secao = new URL(original).hash.split('/')[1];
+    await pagina.screenshot({ path: join(RAIZ, 'ferramentas/capturas', `${pagina.viewportSize().width}-leitura-${secao}.png`) });
+  }
+  await pagina.locator('[data-acao="compartilhar"]').click();
+  assert.equal(await pagina.evaluate(() => window.__linkSecao), listarPaginasPublicas().find((p) => p.rota === new URL(original).hash).url);
+  await pagina.evaluate(() => { navigator.clipboard.writeText = async () => { throw new Error('Negado'); }; });
+  await botao.press('Space');
+  assert.match(await pagina.locator('.aviso-leitura').textContent(), /Não foi possível/);
+  if (original.includes('/ia-sem-labia/')) {
+    await pagina.evaluate(() => {
+      const fim = document.querySelector('[data-corpo-ia]').getBoundingClientRect().bottom;
+      scrollBy({ top: fim - innerHeight + 50, behavior: 'instant' });
+    });
+    await pagina.waitForFunction(() => {
+      const barra = document.querySelector('.barra-leitura').getBoundingClientRect();
+      return barra.width > 0 && barra.width < innerWidth;
+    }, null, { timeout: 3000 });
+    await pagina.evaluate(() => { document.querySelector('.tocador').hidden = true; });
+    await pagina.waitForFunction(() => document.querySelector('.barra-leitura').style.transform === 'scaleX(1)',
+      null, { timeout: 3000 });
+  }
+  // O foco por teclado pode iniciar rolagem suave. Medir os extremos sem essa transição.
+  await pagina.emulateMedia({ reducedMotion: 'reduce' });
+  for (const valor of [0, 1]) {
+    await pagina.evaluate((v) => scrollTo({ top: v * document.body.scrollHeight, behavior: 'instant' }), valor);
+    await pagina.waitForFunction((v) => {
+      const largura = document.querySelector('.barra-leitura').getBoundingClientRect().width;
+      return Math.abs(largura - v * document.documentElement.clientWidth) <= 1;
+    }, valor, { timeout: 3000 });
+  }
+  await navegar(() => pagina.goto(BASE + '/#/inicio'));
+  await pagina.waitForSelector('.home', { timeout: 4000 });
+  assert.equal(await pagina.locator('.barra-leitura, .aviso-leitura').count(), 0);
+}
+
 async function conferirLeituraIa(pagina) {
   await pagina.evaluate(() => document.fonts.ready);
   const indice = pagina.getByRole('navigation', { name: 'Nesta página', exact: true });
@@ -677,6 +755,13 @@ for (const largura of LARGURAS) {
       } catch (e) { falhas.push(`${largura}px #/${rota}: busca: ${e.message}`); }
     }
     if (CAPTURAS) await pagina.screenshot({ path: join(RAIZ, 'ferramentas/capturas', `${largura}-${rota.replace(/[/?=,.]/g, '_')}.png`), fullPage: true });
+    if (['novidades/sete-notas-de-uma-vida-com-jesus', 'ia-sem-labia/precisa-pagar-antivirus',
+      'palavra/quando-a-visao-engana'].includes(rota)) {
+      try {
+        await conferirLinkSecao(pagina, navegar);
+        assert.equal(errosDaRota.length, 0, errosDaRota.join('; '));
+      } catch (e) { falhas.push(`${largura}px #/${rota}: link de seção: ${e.message}`); }
+    }
     if (rota.startsWith('ouvir/') && faixasPrimeiras[rota.split('/')[1]]) {
       try {
         await conferirTocador(pagina, rota.split('/')[1]);

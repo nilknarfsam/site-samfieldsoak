@@ -449,6 +449,7 @@ As duas observações da revisão #39 não eram bloqueantes. A busca foi aprovad
 - Um destaque forte (último lançamento); demais blocos em superfícies mais limpas, laranja só como acento; fundo das seções alternado para dar ritmo. Tokens só em `css/variaveis.css`.
 
 #### T-38 · Leitura dos artigos
+- **Situação:** em PR [#59](https://github.com/nilknarfsam/site-samfieldsoak/pull/59). O botão Link copia um endereço de seção com `?secao=`. Compartilhar mantém a página permanente do artigo.
 - Barra fina de progresso de leitura no topo, medida de texto confortável e botão para copiar o link de cada seção (Novidades, IA sem lábia, Palavra). O link copiado não altera o hash usado pelo roteador.
 
 #### T-39 · Carregamento elegante

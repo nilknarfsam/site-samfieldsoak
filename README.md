@@ -31,6 +31,7 @@ Abra `http://127.0.0.1:8080/`. Módulos e views precisam de HTTP; abrir `index.h
 | `#/sobre` | Apresentação, processo criativo e compromissos |
 | `#/sentinela` | Página e download do Sentinela, painel gratuito e de código aberto para o Windows Defender |
 | `#/<secao>/<slug>` | Página de um artigo, estudo ou álbum |
+| `#/<secao>/<slug>?secao=<subtitulo>` | Abre uma seção de Novidades, IA sem lábia ou Palavra. O botão Link copia o endereço sem mudar o histórico. Compartilhar envia o artigo inteiro. |
 | `/p/<secao>/<slug>/` | Link permanente para compartilhar esse conteúdo |
 
 Seções com páginas permanentes: `novidades`, `ia-sem-labia`, `palavra` e `musica`. Chamadas de Novidades que apontam para outro conteúdo usam o destino existente. Singles e primeiras versões sem detalhe próprio não ganham passagem.

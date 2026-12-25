@@ -7,7 +7,7 @@ const TEMPO_AVISO = 2000;
 
 async function compartilhar(botao) {
   const rotulo = botao.querySelector('[data-rotulo]');
-  const dados = { title: document.title, url: paginaPorRota(location.hash)?.url || location.href };
+  const dados = { title: document.title, url: paginaPorRota(location.hash.split('?')[0])?.url || location.href };
   try {
     if (navigator.share) { await navigator.share(dados); return; }
     await navigator.clipboard.writeText(dados.url);
