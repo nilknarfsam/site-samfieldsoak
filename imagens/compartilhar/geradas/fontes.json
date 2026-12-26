@@ -16,6 +16,11 @@
       "sha256": "51b6c37882fc01b6c1d840e1320e5d2216b93cd1f965b1c9daf3632039cba167"
     },
     {
+      "fonte": "imagens/albuns/tratado-de-romanos-vol-4-960.webp",
+      "destino": "imagens/compartilhar/geradas/musica-a-noite-e-passada-1200x630.jpg",
+      "sha256": "3827cf2e0bd67a4b618eb9333a796b27770ddc65b922d162cec7414dd5bab0ea"
+    },
+    {
       "fonte": "imagens/albuns/ecos-de-adoracao-960.webp",
       "destino": "imagens/compartilhar/geradas/musica-ecos-de-adoracao-1200x630.jpg",
       "sha256": "2899d50816cddd52577870fa5a226166b1d65fbbada153a438557ef565070826"

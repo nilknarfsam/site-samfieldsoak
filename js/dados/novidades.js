@@ -538,6 +538,14 @@ const lista = [
     resumo: 'O Álbum 5 da série dos Salmos, criado com IA, traz doze faixas dos Salmos 49 a 60. Ouça e acompanhe as letras.',
     rota: '#/musica/o-coracao-purificado',
   },
+  {
+    slug: 'a-noite-e-passada',
+    data: '2026-12-26',
+    tema: 'musica',
+    titulo: 'A Noite É Passada já está no Spotify',
+    resumo: 'O Vol. IV fecha o Tratado de Romanos: oito faixas criadas com IA, de Romanos 12 a 16. Ouça e acompanhe as letras.',
+    rota: '#/musica/a-noite-e-passada',
+  },
 ];
 
 // Mais nova primeiro; no mesmo dia, a que foi acrescentada por último vem antes.
