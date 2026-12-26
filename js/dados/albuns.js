@@ -23,7 +23,6 @@ export const series = {
     titulo: 'Tratado de Romanos',
     resumo: 'A carta aos Romanos inteira em quatro volumes, um por ato, cantada na tradução Almeida (domínio público).',
     planejado: 'Quatro volumes e 34 faixas. Cada volume termina onde o próprio texto fecha um ato: 4.25, 8.39, 11.36 e 16.25-27, que reencontra as palavras do começo da carta (1.1-5).',
-    aCaminho: 'O Vol. IV, “A Noite É Passada” (Romanos 12–16), já foi enviado às plataformas e está a caminho.',
   },
   salmos: {
     titulo: 'A série dos Salmos',
@@ -56,10 +55,35 @@ export const singles = [
 
 export const albuns = [
   {
+    slug: 'a-noite-e-passada',
+    serie: 'tratado-de-romanos', volume: 'IV',
+    titulo: 'A Noite É Passada', subtitulo: 'Tratado de Romanos, Vol. IV',
+    base: 'Romanos 12–16', estilo: 'Rock', faixas: 8,
+    lancamento: '2026-12-24', spotifyId: '4bi0mtNO3cZJ1y38IiwYBo',
+    capa: 'imagens/albuns/tratado-de-romanos-vol-4', destaque: true,
+    letras: 'a-noite-e-passada', notaLetras: 'Letras baseadas na tradução Almeida, em domínio público.',
+    frase: 'A noite é passada, o dia chegou.',
+    resumo: 'De “Sacrifício Vivo” a “Ao Único Deus Sábio”, oito faixas criadas com IA sobre a fé vivida no dia a dia, em Romanos 12 a 16.',
+    faixasLista: [
+      { titulo: 'Sacrifício Vivo', texto: 'Romanos 12.1-8' },
+      { titulo: 'Sem Fingimento', texto: 'Romanos 12.9-21' },
+      { titulo: 'A Dívida do Amor', texto: 'Romanos 13.8-10' },
+      { titulo: 'A Noite É Passada', texto: 'Romanos 13.11-14' },
+      { titulo: 'Quem Sou Eu', texto: 'Romanos 14.1-23' },
+      { titulo: 'Como Cristo Nos Recebeu', texto: 'Romanos 15.1-13' },
+      { titulo: 'Os Nomes', texto: 'Romanos 16.1-16' },
+      { titulo: 'Ao Único Deus Sábio', texto: 'Romanos 16.17-27' },
+    ],
+    notas: [
+      { titulo: 'O corpo, a mesa e os nomes', texto: 'Este volume fecha o Tratado de Romanos. Começa com o corpo entregue a Deus, passa pelo amor ao próximo e pela mesa onde ninguém julga o irmão, e chega aos nomes que Paulo saúda no fim da carta.' },
+      { titulo: 'A capa', texto: 'Um rosto de pedra de olhos fechados, com a primeira luz do dia entrando pelo alto. É o instante de despertar da faixa-título (Romanos 13.11-14). Criei a imagem com IA.' },
+    ],
+  },
+  {
     slug: 'o-coracao-purificado', serie: 'salmos', volume: '5', subtitulo: 'Série dos Salmos, Álbum 5',
     titulo: 'O Coração Purificado', base: 'Salmos 49–60', estilo: '', faixas: 12,
     lancamento: '2026-12-24', spotifyId: '5biy6PYll26Aq5W8oqEVfh',
-    capa: 'imagens/albuns/o-coracao-purificado', destaque: true,
+    capa: 'imagens/albuns/o-coracao-purificado',
     letras: 'o-coracao-purificado', notaLetras: 'Letras minhas, escritas a partir dos Salmos 49 a 60, com ajuda de IA e revisadas por mim.',
     frase: 'Cria dentro de mim um novo coração.',
     resumo: 'Dos Salmos 49 a 60, doze faixas criadas com IA sobre arrependimento, misericórdia e refúgio em Deus.',
